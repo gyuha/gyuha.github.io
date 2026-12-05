@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'Qwen-Image 2.1 포즈 스킬을 ComfyUI 파이프라인으로 읽는 법'" />
+  <title>Qwen-Image 2.1 포즈 스킬을 ComfyUI 파이프라인으로 읽는 법  | 신규하 블로그</title>
+  <meta property="og:title" content="Qwen-Image 2.1 포즈 스킬을 ComfyUI 파이프라인으로 읽는 법" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-04"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-04-qwen21-pose-skill-comfyui/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="ai" />
+  
+  <meta property="og:tags" content="workflow" />
+  
+  <meta property="og:tags" content="python" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-04-qwen21-pose-skill-comfyui/">
+          <h1>
+            Qwen-Image 2.1 포즈 스킬을 ComfyUI 파이프라인으로 읽는 법
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-04-qwen21-pose-skill-comfyui/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>X의 <code>@shenxiankk</code> 게시물은 <strong>qwen21-nsfw-pose-skill</strong>이라는 오픈소스를 소개하며, Qwen-Image 2.1과 ComfyUI를 조합해 136개의 3D 포즈를 선택할 수 있다고 설명합니다. 이 저장소는 단순한 프롬프트 모음이 아니라 모델·LoRA·VNCCS 포즈 노드·실행 스크립트를 묶은 로컬 파이프라인입니다. 다만 성인용 출력이 가능한 도구인 만큼, 이 글은 생성 결과보다 구조와 운영 조건을 설명하고, 실제 인물의 이미지·미성년자·비동의 합성은 명확히 배제합니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://x.com/shenxiankk/status/2128313521171824952">X 원문: qwen21-nsfw-pose-skill 소개</a> — X syndication <code>tweet-result</code> 추출</li>
+<li><a href="https://github.com/Arekejoker/qwen21-nsfw-pose-skill">qwen21-nsfw-pose-skill 공식 저장소</a> — 공식 GitHub 검색 결과 및 README 확인</li>
+<li><a href="https://github.com/Arekejoker/qwen21-nsfw-pose-skill/blob/main/README.en.md">공식 README 영문판</a> — GitHub 원문 확인</li>
+<li><a href="https://github.com/Arekejoker/qwen21-nsfw-pose-skill/blob/main/SKILL.md">공식 SKILL.md</a> — GitHub 원문 확인</li>
+<li><a href="https://github.com/Arekejoker/qwen21-nsfw-pose-skill/blob/main/install/setup.md">ComfyUI용 설치 안내</a> — GitHub 원문 확인</li>
+<li><a href="https://github.com/QwenLM/Qwen-Image">Qwen-Image 공식 저장소</a> — 공식 저장소 검색 결과 확인</li>
+</ul>
+<h2 id="136개-포즈의-정체">136개 포즈의 정체</h2>
+<p>게시물의 “136가지 포즈”는 모델이 텍스트만으로 136개 동작을 완벽히 기억한다는 뜻이 아닙니다. 저장소는 MakeHuman 메시와 three.js로 렌더링한 <strong>질감 없는 3D 마네킹</strong>의 뼈 회전 JSON을 VNCCS PoseStudio에 공급합니다. 공개 포즈 저장소에서 모은 항목과 프로젝트가 직접 선별한 로컬 포즈를 합쳐 136개를 구성하며, 각 포즈는 사람 사진이 아니라 구조화된 골격 데이터입니다.</p>
+<pre class="mermaid">flowchart TD
+    request[사용자가 원하는 장면·포즈] --> catalog[포즈 카탈로그 검색]
+    catalog --> bone[뼈 회전 JSON 선택]
+    bone --> mannequin[3D 마네킹 렌더링]
+    mannequin --> comfy[ComfyUI Qwen-Image 2.1 워크플로]
+    comfy --> result[새 이미지 출력]
+
+    classDef inputTone fill:#c5dcef,stroke:#6d9dc5,color:#333;
+    classDef dataTone fill:#fde8c0,stroke:#c79c50,color:#333;
+    classDef processTone fill:#c0ecd3,stroke:#6fa884,color:#333;
+    classDef outputTone fill:#e0c8ef,stroke:#9871b7,color:#333;
+    class request inputTone;
+    class catalog,bone dataTone;
+    class mannequin,comfy processTone;
+    class result outputTone;</pre><p>이 방식이 중요한 이유는 사진을 포즈 참조로 넣었을 때 생기는 혼동을 줄이기 때문입니다. 저장소 문서도 사람 사진이나 일러스트를 포즈 참조로 사용하지 말고, 텍스처가 없는 3D 마네킹 렌더를 사용하라고 안내합니다. 사진을 넣으면 모델이 참조 인물을 두 번째 인물로 합성하거나, 참조 인물 자체를 다시 그릴 수 있습니다.</p>
+<h2 id="네-가지-실행-라우트">네 가지 실행 라우트</h2>
+<p>저장소는 목적에 따라 네 가지 경로를 나눕니다.</p>
+<ol>
+<li><strong>T2I</strong>: 텍스트에서 새 이미지를 생성합니다. 기본 NSFW LoRA가 포함된 레시피를 사용합니다.</li>
+<li><strong>Edit</strong>: 기존 캐릭터 이미지의 포즈를 바꾸는 편집 경로입니다.</li>
+<li><strong>스크립트 포즈 전송</strong>: 3D 마네킹 렌더를 참조로 사용하며 브라우저 없이 실행합니다.</li>
+<li><strong>VNCCS PoseStudio</strong>: 포즈 라이브러리에서 정확한 포즈를 선택하고 브라우저 자동화로 ComfyUI를 조작합니다.</li>
+</ol>
+<pre class="mermaid">flowchart TD
+    goal{목표는 무엇인가?} -->|새 장면| t2i[T2I + LoRA]
+    goal -->|캐릭터 포즈 변경| edit[Edit 경로]
+    goal -->|마네킹 참조| transfer[스크립트 포즈 전송]
+    goal -->|카탈로그의 정확한 포즈| studio[VNCCS PoseStudio]
+    t2i --> output[ComfyUI 출력]
+    edit --> output
+    transfer --> output
+    studio --> output
+
+    classDef decisionTone fill:#fde8c0,stroke:#c79c50,color:#333;
+    classDef routeTone fill:#c0ecd3,stroke:#6fa884,color:#333;
+    classDef outputTone fill:#e0c8ef,stroke:#9871b7,color:#333;
+    class goal decisionTone;
+    class t2i,edit,transfer,studio routeTone;
+    class output outputTone;</pre><p>각 라우트의 책임을 분리하면 디버깅이 쉬워집니다. 포즈만 잘못되었는지, LoRA가 해부학적 표현을 바꾸었는지, 프롬프트가 장면을 망가뜨렸는지를 한 번에 추측하지 않고 단계별로 확인할 수 있습니다.</p>
+<h2 id="comfyui-쪽에-필요한-것">ComfyUI 쪽에 필요한 것</h2>
+<p>저장소 자체에는 스크립트와 워크플로 JSON이 들어 있지만, 모델 가중치와 일부 노드는 별도로 설치해야 합니다. 설치 안내는 Qwen-Image 2.1의 diffusion model·텍스트 인코더·VAE 세 파일을 기본으로 요구하며, 목적에 따라 NSFW LoRA, VNCCS PoseStudio LoRA, <code>ComfyUI_VNCCS_Utils</code> 커스텀 노드와 포즈 저장소를 추가합니다.</p>
+<pre class="mermaid">flowchart TD
+    base[Qwen-Image 2.1<br>diffusion + text encoder + VAE] --> comfy[ComfyUI]
+    lora[선택한 LoRA] --> comfy
+    node[VNCCS_Utils 커스텀 노드] --> comfy
+    poses[원격 포즈 저장소 + 로컬 포즈] --> comfy
+    browser[Playwright / CDP 브라우저<br>Route ④에서만 필요] --> comfy
+    comfy --> check[doctor.py와 포즈 수·노드 상태 점검]
+
+    classDef dependencyTone fill:#c5dcef,stroke:#6d9dc5,color:#333;
+    classDef runtimeTone fill:#c0ecd3,stroke:#6fa884,color:#333;
+    classDef verifyTone fill:#fde8c0,stroke:#c79c50,color:#333;
+    class base,lora,node,poses,browser dependencyTone;
+    class comfy runtimeTone;
+    class check verifyTone;</pre><p>공식 문서는 <code>doctor.py</code>를 먼저 실행해 ComfyUI 연결, 모델·LoRA, VNCCS 노드, 포즈 라이브러리, 브라우저 백엔드를 읽기 전용으로 점검하도록 합니다. Route ④는 CDP 브라우저까지 필요하므로, 단순히 모델 파일만 내려받는다고 바로 동작하지 않습니다. 또한 기본 모델 파일만 약 16GB이며, 저장소는 24GB VRAM과 32–64GB RAM을 권장합니다. 이 수치는 프로젝트의 참고 요구사항이지 모든 하드웨어에서 보장되는 성능은 아닙니다.</p>
+<h2 id="라이선스와-데이터-출처를-따로-관리하기">라이선스와 데이터 출처를 따로 관리하기</h2>
+<p>원본 코드와 문서는 Apache-2.0으로 배포되지만, 모델·LoRA·샘플 이미지·포즈 라이브러리의 권리는 각각 다릅니다. README는 Civitai, Hugging Face, MIUProject, Totemistyk 등 제3자 자산이 Apache-2.0의 적용 대상이 아니며, 원 저작자의 조건을 따라야 한다고 명시합니다.</p>
+<p>따라서 다음을 하나의 “오픈소스”라는 말로 뭉뚱그리면 안 됩니다.</p>
+<ul>
+<li><strong>코드 라이선스</strong>: 스크립트·워크플로·문서의 사용·수정 조건</li>
+<li><strong>모델 라이선스</strong>: Qwen-Image 2.1 가중치의 사용 조건</li>
+<li><strong>LoRA 라이선스</strong>: Civitai나 Hugging Face에 게시된 각 파일의 조건</li>
+<li><strong>참조 이미지 라이선스</strong>: 상업적 사용·재배포·캐시 저장 가능 여부</li>
+<li><strong>출력물 책임</strong>: 실존 인물의 초상권, 동의, 플랫폼 정책</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    asset[다운로드할 자산] --> code{코드·문서인가?}
+    asset --> model{모델·LoRA인가?}
+    asset --> ref{포즈·참조 이미지인가?}
+    code --> apache[Apache-2.0 확인]
+    model --> vendor[각 제공자의 모델 약관 확인]
+    ref --> source[원 저작자·상업/재배포 조건 확인]
+    apache --> record[라이선스와 버전을 기록]
+    vendor --> record
+    source --> record
+    record --> use[허용 범위 안에서만 사용]
+
+    classDef assetTone fill:#c5dcef,stroke:#6d9dc5,color:#333;
+    classDef checkTone fill:#fde8c0,stroke:#c79c50,color:#333;
+    classDef recordTone fill:#c0ecd3,stroke:#6fa884,color:#333;
+    classDef resultTone fill:#e0c8ef,stroke:#9871b7,color:#333;
+    class asset assetTone;
+    class code,model,ref,apache,vendor,source checkTone;
+    class record recordTone;
+    class use resultTone;</pre><h2 id="성인용-이미지-파이프라인의-안전-경계">성인용 이미지 파이프라인의 안전 경계</h2>
+<p>이 저장소는 성인용 LoRA와 성적 표현을 포함할 수 있습니다. 기술적으로 가능하다는 이유만으로 모든 사용이 허용되는 것은 아닙니다. 특히 실제 인물의 사진을 동의 없이 성적 이미지로 변환하거나, 미성년자로 해석될 수 있는 캐릭터를 만들거나, 생성물을 사칭·협박·유포에 사용하는 행위는 피해야 합니다.</p>
+<p>안전한 실험을 위해서는 입력과 출력 모두를 통제해야 합니다.</p>
+<ol>
+<li>성인임이 분명한 <strong>가상 캐릭터</strong> 또는 직접 제작한 3D 마네킹만 사용합니다.</li>
+<li>실제 인물의 얼굴·사진·이름을 포즈 참조로 넣지 않습니다.</li>
+<li>모델과 LoRA의 라이선스, 플랫폼의 성인 콘텐츠 정책을 확인합니다.</li>
+<li>출력 폴더와 캐시를 비공개로 유지하고, 공유 전 메타데이터와 출처를 점검합니다.</li>
+<li>자동화 에이전트가 생성·게시까지 이어지지 않도록 승인 단계를 둡니다.</li>
+</ol>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><code>qwen21-nsfw-pose-skill</code>은 Qwen-Image 2.1과 ComfyUI를 묶은 로컬 이미지 파이프라인입니다.</li>
+<li>136개 포즈는 텍스트 기억이 아니라 3D 마네킹의 뼈 회전 데이터와 VNCCS 워크플로로 구현됩니다.</li>
+<li>T2I, Edit, 스크립트 포즈 전송, VNCCS PoseStudio의 네 라우트가 목적별로 나뉩니다.</li>
+<li>모델·LoRA·참조 포즈의 라이선스는 서로 다르므로 자산별로 확인해야 합니다.</li>
+<li>성인용 기능은 가상·성인 캐릭터, 동의, 초상권, 비공개 보관을 전제로 다뤄야 합니다.</li>
+</ul>
+<h2 id="결론">결론</h2>
+<p>이 프로젝트의 핵심은 “NSFW 이미지를 한 번에 생성하는 프롬프트”보다 <strong>포즈를 구조화하고 ComfyUI 그래프로 재현하는 방법</strong>에 있습니다. 3D 마네킹과 포즈 JSON을 중간 표현으로 두면 포즈 선택, 캐릭터 일관성, 워크플로 디버깅을 분리할 수 있습니다.</p>
+<p>다만 오픈소스 코드가 있다고 해서 모델·LoRA·샘플까지 자유롭게 재배포할 수 있는 것은 아닙니다. 성인용 생성 기능을 시험한다면 먼저 라이선스와 동의 조건을 확인하고, 실제 인물과 미성년자 관련 입력을 차단한 뒤, 로컬·비공개 환경에서 단계별로 검증하는 것이 안전한 사용 순서입니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 04일 00시 00분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/developer-tools">Developer Tools</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-04-tradingagents-multi-agent-quant-framework/" rel="prev">
+        <span>TradingAgents: 트레이딩 팀을 다중 에이전트로 재현하는 오픈소스 프레임워크</span>
+      </a>
+    </li>
+     
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-04-forma-rust-3d-engine-ai-agents/" rel="next">
+        <span>Forma: Blender 전체가 아니라 AI 에이전트용으로 다시 설계한 Rust 3D 엔진</span>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#136개-포즈의-정체">136개 포즈의 정체</a></li>
+    <li><a href="#네-가지-실행-라우트">네 가지 실행 라우트</a></li>
+    <li><a href="#comfyui-쪽에-필요한-것">ComfyUI 쪽에 필요한 것</a></li>
+    <li><a href="#라이선스와-데이터-출처를-따로-관리하기">라이선스와 데이터 출처를 따로 관리하기</a></li>
+    <li><a href="#성인용-이미지-파이프라인의-안전-경계">성인용 이미지 파이프라인의 안전 경계</a></li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/ai/" class="badge badge-secondary">Ai</a>
+    <a href="/tags/workflow/" class="badge badge-secondary">Workflow</a>
+    <a href="/tags/python/" class="badge badge-secondary">Python</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
