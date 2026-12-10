@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog '1인 개발자 마케팅·릴스·스레드 홍보용 클로드 스킬 6선: 역할 분담과 API 의존성 총정리'" />
+  <title>1인 개발자 마케팅·릴스·스레드 홍보용 클로드 스킬 6선: 역할 분담과 API 의존성 총정리  | 신규하 블로그</title>
+  <meta property="og:title" content="1인 개발자 마케팅·릴스·스레드 홍보용 클로드 스킬 6선: 역할 분담과 API 의존성 총정리" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-09"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-09-six-claude-skills-for-indie-marketing-sns-promotion/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="skills" />
+  
+  <meta property="og:tags" content="agents" />
+  
+  <meta property="og:tags" content="claude-code" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-09-six-claude-skills-for-indie-marketing-sns-promotion/">
+          <h1>
+            1인 개발자 마케팅·릴스·스레드 홍보용 클로드 스킬 6선: 역할 분담과 API 의존성 총정리
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-09-six-claude-skills-for-indie-marketing-sns-promotion/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>1인 개발자나 소규모 빌더에게 제품 구현 자체보다 훨씬 막막한 단계는 출시 이후의 <strong>홍보와 마케팅</strong> 입니다. Threads의 <code>@je_o.ong</code> 게시물은 &ldquo;만드는 것보다 홍보가 더 어렵다&quot;는 고민에 맞춰, 마케팅 전략·트렌드 리서치·앱스토어 스크린샷·ASO·인스타그램·SNS 전반을 커버하는 <strong>클로드 스킬 6선</strong> 을 정리해 공유했습니다.</p>
+<p>6개 저장소를 직접 GitHub API와 공식 README로 교차 검증해 보면 모두 <strong>MIT 라이선스</strong> 로 공개된 실전 스킬이지만, 성격이 꽤 다릅니다. 로컬에서 API 키 없이 바로 도는 스킬이 있는 반면, 외부 데이터 API 키가 필요한 리서치 스킬과 아예 Next.js 에디터를 띄워 주는 도구형 스킬도 섞여 있습니다. 6개 스킬의 실제 구조와 도입 시 꼭 확인해야 할 조합 기준을 정리합니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.threads.com/share/ERTCvHSlx">Threads 원문: @je_o.ong 1인 개발자 마케팅 클로드 스킬 6선</a> — 리다이렉트 원문(<a href="https://www.threads.com/@je_o.ong/post/DguBF4nmubD">@je_o.ong/post/DguBF4nmubD</a>), <code>agent-browser</code>로 본문(1<del>3번) 및 작성자 댓글(4</del>6번) 추출</li>
+<li><a href="https://github.com/coreyhaines31/marketingskills">1. coreyhaines31/marketingskills</a> — 53개 마케팅 스킬, MIT 라이선스, GitHub ⭐ 65,300+</li>
+<li><a href="https://github.com/ScrapeCreators/social-media-research-skills">2. ScrapeCreators/social-media-research-skills</a> — SNS 아웃라이어·댓글·자막 리서치 스킬, MIT 라이선스, GitHub ⭐ 9,140+</li>
+<li><a href="https://github.com/ParthJadhav/app-store-screenshots">3. ParthJadhav/app-store-screenshots</a> — Next.js 기반 앱스토어 스크린샷 에디터 스킬, MIT 라이선스, GitHub ⭐ 8,180+</li>
+<li><a href="https://github.com/appeeky/aso-skills">4. appeeky/aso-skills</a> — Appeeky API 기반 ASO 스킬, MIT 라이선스, GitHub ⭐ 2,380+</li>
+<li><a href="https://github.com/sergebulaev/instagram-skills">5. sergebulaev/instagram-skills</a> — 인스타그램 전용 9종 스킬 세트, MIT 라이선스, GitHub ⭐ 1,010+</li>
+<li><a href="https://github.com/social-media-skills/skills">6. social-media-skills/skills</a> — 14개 주제 106개 SNS 스킬 모음, MIT 라이선스, GitHub ⭐ 530+</li>
+</ul>
+<hr>
+<h2 id="1-6개-스킬을-하나의-홍보-파이프라인으로-배치하기">1. 6개 스킬을 하나의 홍보 파이프라인으로 배치하기</h2>
+<p>6개 저장소는 무작위로 나열된 목록이 아니라, 1인 개발자가 제품을 시장에 내놓을 때 거치는 <strong>4단계 마케팅 파이프라인(포지셔닝 → 시장 리서치 → 스토어 자산 제작 → SNS 배포)</strong> 에 각각 대응합니다.</p>
+<pre class="mermaid">flowchart TD
+    p1["1단계: 포지셔닝 & 전환 설계<br>Marketing Skills (53개 스킬 · .agents/product-marketing.md)"] --> p2["2단계: 시장·바이럴 리서치<br>Social Media Research (아웃라이어·댓글·자막 분석)"]
+    p1 --> p3["3단계: 모바일 앱스토어 최적화<br>App Store Screenshots (Next.js 에디터) + ASO Skills (키워드·메타데이터)"]
+    p2 --> p4["4단계: SNS 콘텐츠 제작 & 배포<br>Instagram Skills (인스타 9종) 또는 Social Media Skills (전 플랫폼 106종)"]
+    p3 --> p4
+
+    classDef baseTone fill:#c5dcef,stroke:#6d9dc5,color:#333;
+    classDef resTone fill:#fde8c0,stroke:#c79c50,color:#333;
+    classDef appTone fill:#e0c8ef,stroke:#9871b7,color:#333;
+    classDef snsTone fill:#c0ecd3,stroke:#6fa884,color:#333;
+    class p1 baseTone;
+    class p2 resTone;
+    class p3 appTone;
+    class p4 snsTone;</pre><p>실제로 원문 스레드 댓글에서도 &ldquo;결국 스킬보다 내 앱을 한 줄로 말할 수 있느냐에서 막힌다&quot;는 피드백이 있었고, 작성자 역시 가장 먼저 1번(<code>Marketing Skills</code>)으로 제품 포지셔닝과 핵심 메시지를 잡는 순서를 권장했습니다.</p>
+<hr>
+<h2 id="2-6대-마케팅-클로드-스킬-상세-분석">2. 6대 마케팅 클로드 스킬 상세 분석</h2>
+<h3 id="1-marketing-skills-coreyhaines31marketingskills--65300">1) Marketing Skills (<code>coreyhaines31/marketingskills</code>, ⭐ 65,300+)</h3>
+<ul>
+<li><strong>역할</strong>: 제품 포지셔닝, 카피라이팅, 전환율 최적화(CRO), SEO/AI 검색(AEO·GEO), 이메일 시퀀스, 가격 정책까지 아우르는 53개 풀스택 마케팅 스킬.</li>
+<li><strong>핵심 메커니즘</strong>: <code>product-marketing</code> 스킬로 코드베이스를 읽어 <code>.agents/product-marketing.md</code> 공유 컨텍스트를 먼저 만들고, 나머지 52개 스킬이 이를 공통 참조합니다.</li>
+<li><strong>설치</strong>: <code>npx skills add coreyhaines31/marketingskills -a claude-code</code></li>
+<li><strong>외부 의존성</strong>: 기본 카피·CRO·SEO 전략 스킬은 외부 API 키 없이 즉시 동작합니다(실제 광고·GA4 계정 연동 시에만 선택 설정).</li>
+</ul>
+<h3 id="2-social-media-research-scrapecreatorssocial-media-research-skills--9140">2) Social Media Research (<code>ScrapeCreators/social-media-research-skills</code>, ⭐ 9,140+)</h3>
+<ul>
+<li><strong>역할</strong>: TikTok, Instagram, YouTube, Reddit, X, LinkedIn, Threads, Bluesky, 광고 라이브러리 등 공개 SNS 데이터를 바탕으로 <strong>실제 반응이 터진 게시물과 댓글을 분석</strong> 하는 리서치 워크플로.</li>
+<li><strong>핵심 스킬</strong>: 평균 대비 조회수가 폭발한 게시물과 훅 패턴을 뽑아내는 <code>outlier-post-finder</code>, 영상 자막을 구조화해 분석하는 <code>transcript-intelligence</code>, 댓글 마이닝 및 경쟁사 분해.</li>
+<li><strong>설치</strong>: <code>npx skills add ScrapeCreators/social-media-research-skills</code></li>
+<li><strong>외부 의존성</strong>: <code>SCRAPECREATORS_API_KEY</code> 환경 변수 설정이 필요합니다.</li>
+</ul>
+<h3 id="3-app-store-screenshots-parthjadhavapp-store-screenshots--8180">3) App Store Screenshots (<code>ParthJadhav/app-store-screenshots</code>, ⭐ 8,180+)</h3>
+<ul>
+<li><strong>역할</strong>: 1인 앱 개발자가 App Store 및 Google Play 등록용 마케팅 스크린샷을 처음부터 끝까지 제작할 수 있게 돕는 도구형 스킬.</li>
+<li><strong>핵심 메커니즘</strong>: 단순 이미지 생성 프롬프트에 그치지 않고, <strong>프로덕션급 Next.js 기반 연결 캔버스 에디터</strong> 를 프로젝트에 스캐폴딩합니다. 실제 기기 프레임, 인스펙터 컨트롤, <code>/api/project</code> 기반 디스크 자동 저장, 스토어 제출 규격 원클릭 번들 내보내기를 지원하며, 실제 App Store 출시 앱(<em>Bloom Coffee Shelf Recipe</em>) 승인 사례를 README에 공개했습니다.</li>
+<li><strong>설치</strong>: <code>npx skills add ParthJadhav/app-store-screenshots -a claude-code</code></li>
+<li><strong>외부 의존성</strong>: 로컬 Next.js 실행 환경 외 별도 유료 API 키가 필수는 아닙니다.</li>
+</ul>
+<h3 id="4-aso-skills-appeekyaso-skills--2380">4) ASO Skills (<code>appeeky/aso-skills</code>, ⭐ 2,380+)</h3>
+<ul>
+<li><strong>역할</strong>: 모바일 앱의 스토어 검색 노출과 다운로드 전환을 높이는 <strong>App Store Optimization(ASO)</strong> 전용 스킬 팩.</li>
+<li><strong>핵심 스킬</strong>: <code>aso-audit</code>, <code>keyword-research</code>, <code>metadata-optimization</code>, <code>competitor-analysis</code> 등 키워드 조사부터 경쟁 앱 메타데이터 비교까지 다룹니다.</li>
+<li><strong>설치</strong>: <code>npx skills add appeeky/aso-skills</code></li>
+<li><strong>외부 의존성</strong>: 추측이 아니라 실제 앱스토어 데이터를 조회하기 위해 <strong>Appeeky API</strong> 를 기반으로 동작합니다.</li>
+</ul>
+<h3 id="5-instagram-skills-sergebulaevinstagram-skills--1010">5) Instagram Skills (<code>sergebulaev/instagram-skills</code>, ⭐ 1,010+)</h3>
+<ul>
+<li><strong>역할</strong>: 인스타그램 특화 9종 스킬 번들(<code>linkedin-skills</code>, <code>x-skills</code>, <code>threads-skills</code> 등과 같은 패밀리).</li>
+<li><strong>핵심 메커니즘</strong>: 첫 125자 훅 작성, 캐러셀 기획, 해시태그 전략, 주간 발행 플랜, 휴머나이즈(AI 말투 제거), 그리고 <strong>발행 전 승인(approve-before-publish)</strong> 플로우를 제공합니다.</li>
+<li><strong>설치</strong>: <code>npx skills add sergebulaev/instagram-skills</code></li>
+<li><strong>외부 의존성</strong>: 초안 작성·기획은 바로 쓸 수 있지만, 실제 니치 트렌드 데이터 조회에는 <strong>Apify</strong>, 자동 예약 발행에는 <strong>Publora</strong> API 연동이 사용됩니다.</li>
+</ul>
+<h3 id="6-social-media-skills-social-media-skillsskills--530">6) Social Media Skills (<code>social-media-skills/skills</code>, ⭐ 530+)</h3>
+<ul>
+<li><strong>역할</strong>: 전략·기획·글쓰기·릴스 대본·디자인 브리프·커뮤니티·분석까지 <strong>14개 주제 106개 SNS 스킬</strong> 을 한 번에 제공하는 대규모 모음.</li>
+<li><strong>핵심 메커니즘</strong>: 브랜드 프로필과 보이스 가이드를 먼저 읽어 AI 슬롭과 과장된 어그로를 줄이고, Claude Code·Cursor·OpenClaw·Hermes 등 40개 이상 에이전트와 호환됩니다.</li>
+<li><strong>설치</strong>: <code>npx skills add social-media-skills/skills -g -a claude-code -s '*' -y</code> (선택 설치 시 <code>-s</code> 없이 대화형 피커 사용)</li>
+<li><strong>외부 의존성</strong>: 기본 기획·대본·카피 작성은 별도 API 없이 바로 실행 가능합니다.</li>
+</ul>
+<hr>
+<h2 id="3-6개를-한꺼번에-설치하기-전에-점검해야-할-2가지">3. 6개를 한꺼번에 설치하기 전에 점검해야 할 2가지</h2>
+<p>유명한 스킬 목록을 보고 6개 저장소를 전부 전역(<code>-g</code>) 설치하면 오히려 에이전트 품질이 떨어질 수 있습니다. 도입 전 아래 두 가지를 반드시 구분해야 합니다.</p>
+<pre class="mermaid">flowchart TD
+    check["설치 전 점검 기준"] --> api["1. 외부 API 의존성 구분"]
+    check --> overlap["2. 스킬 트리거 중복 방지"]
+    api --> free["API 없이 즉시 실행<br>(Marketing Skills · App Store Screenshots · Social Media Skills)"]
+    api --> paid["외부 API 키 필요<br>(Social Media Research: ScrapeCreators)<br>(ASO Skills: Appeeky)<br>(Instagram Skills: Apify/Publora 선택)"]
+    overlap --> rule1["SNS 스킬은 Instagram Skills(9종) vs Social Media Skills(106종) 중<br>주력 채널에 맞춰 택 1"]
+    overlap --> rule2["Marketing Skills(53개) + Social Media Skills(106개) 동시 전역 설치 시<br>social/aso 등 중복 이름·컨텍스트 비대화 주의"]
+
+    classDef rootTone fill:#c5dcef,stroke:#6d9dc5,color:#333;
+    classDef freeTone fill:#c0ecd3,stroke:#6fa884,color:#333;
+    classDef warnTone fill:#ffc8c4,stroke:#c47b78,color:#333;
+    classDef ruleTone fill:#fde8c0,stroke:#c79c50,color:#333;
+    class check,api,overlap rootTone;
+    class free freeTone;
+    class paid warnTone;
+    class rule1,rule2 ruleTone;</pre><ol>
+<li><strong>외부 API 키 요구 여부</strong>: <code>social-media-research-skills</code>(ScrapeCreators), <code>aso-skills</code>(Appeeky), <code>instagram-skills</code>(Apify·Publora 연동 부분)는 실제 플랫폼 데이터를 긁어오거나 예약 발행하기 위해 외부 서비스 API 키가 필요합니다. 반대로 <code>marketingskills</code>, <code>app-store-screenshots</code>, <code>social-media-skills</code>의 핵심 기능은 API 키 없이 바로 시작할 수 있습니다.</li>
+<li><strong>스킬 중복과 컨텍스트 비대화</strong>: <code>marketingskills</code>에도 <code>social</code>, <code>aso</code>, <code>video</code> 스킬이 이미 포함되어 있고, <code>social-media-skills</code>는 단독으로 106개 스킬을 설치합니다. 에이전트 컨텍스트에 170개가 넘는 마케팅 스킬 설명을 한꺼번에 올리면 트리거 정확도가 떨어지므로, <code>--skill</code> 옵션으로 필요한 스킬만 선별 설치하는 편이 훨씬 안정적입니다.</li>
+</ol>
+<hr>
+<h2 id="실전-적용-포인트">실전 적용 포인트</h2>
+<ol>
+<li><strong>웹 SaaS 1인 개발자 최소 조합</strong>:
+<ul>
+<li><code>coreyhaines31/marketingskills</code>에서 <code>product-marketing</code>, <code>cro</code>, <code>copywriting</code>, <code>seo-audit</code>만 먼저 설치해 <code>.agents/product-marketing.md</code>와 랜딩 페이지 메시지를 확정합니다.</li>
+<li>SNS 홍보를 병행할 때만 <code>social-media-skills/skills</code>에서 필요한 플랫폼 스킬(스레드·릴스·X 등)을 추가합니다.</li>
+</ul>
+</li>
+<li><strong>모바일 앱(iOS/Android) 1인 개발자 조합</strong>:
+<ul>
+<li>스토어 그래픽은 <code>ParthJadhav/app-store-screenshots</code>로 Next.js 캔버스 에디터를 띄워 규격별 스크린샷 번들을 제작합니다.</li>
+<li>실제 앱스토어 키워드·경쟁 앱 데이터가 필요할 때 <code>appeeky/aso-skills</code>를 붙입니다.</li>
+</ul>
+</li>
+<li><strong>콘텐츠 바이럴 리서치 자동화</strong>:
+<ul>
+<li>감으로 릴스·스레드 주제를 잡지 말고, <code>ScrapeCreators/social-media-research-skills</code>의 <code>outlier-post-finder</code>로 경쟁 계정에서 평균 대비 반응이 튄 게시물과 댓글 패턴을 먼저 추출한 뒤 카피라이팅 스킬에 입력으로 넘깁니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li>Threads <code>@je_o.ong</code>이 정리한 1인 개발자 홍보용 클로드 스킬 6선은 모두 <strong>MIT 라이선스</strong> 오픈소스이며, 포지셔닝(<code>marketingskills</code>), 바이럴 리서치(<code>social-media-research-skills</code>), 스토어 스크린샷(<code>app-store-screenshots</code>), ASO(<code>aso-skills</code>), 인스타 특화(<code>instagram-skills</code>), 전 플랫폼 SNS(<code>social-media-skills</code>)로 역할이 나뉩니다.</li>
+<li>특히 <code>App Store Screenshots</code>는 프롬프트 문서를 넘어 실제 Next.js 기반 캔버스 에디터를 스캐폴딩해 스토어 규격 번들을 내보내는 도구형 스킬입니다.</li>
+<li><code>Social Media Research</code>(ScrapeCreators), <code>ASO Skills</code>(Appeeky), <code>Instagram Skills</code>(Apify/Publora 연동부)는 실데이터 조회·발행 시 외부 API 키가 필요하므로 도입 전 비용과 범위를 확인해야 합니다.</li>
+<li>6개 저장소를 전부 전역 설치하면 170개 이상의 스킬이 겹치므로, <strong>1단계로 <code>marketingskills</code>의 제품 포지셔닝 문서(<code>.agents/product-marketing.md</code>)를 완성한 뒤</strong> 필요한 채널 스킬만 선별 추가하는 것이 가장 효율적입니다.</li>
+</ul>
+<hr>
+<h2 id="결론">결론</h2>
+<p>1인 개발자 마케팅에서 AI 스킬이 주는 진짜 레버리지는 &ldquo;글을 대신 써준다&quot;는 데 있지 않습니다. <strong>제품 포지셔닝 문서화 → 실제 반응이 검증된 아웃라이어 리서치 → 스토어 규격 에셋 생성 → 플랫폼 문법에 맞춘 배포</strong> 라는 마케터의 작업 순서를 코드 저장소 안으로 가져온다는 데 있습니다.</p>
+<p>6개를 한 번에 모아두고 쓰지 않는 대신, 지금 당장 막혀 있는 단계(한 줄 설명·랜딩 카피인지, 앱스토어 스크린샷인지, 릴스·스레드 소재 발굴인지)에 맞는 스킬 1~2개부터 설치해 첫 결과물을 뽑아보는 것이 가장 현실적인 출발점입니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 09일 23시 44분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-09-marketingskills-ai-agent-marketing-skill-library/" rel="prev">
+        <span>Marketing Skills: 53개 스킬과 공유 컨텍스트로 구축하는 AI 에이전트 마케팅 시스템</span>
+      </a>
+    </li>
+     
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-10-github-trending-top12-google-andrew-ng-yc/" rel="next">
+        <span>구글, 앤드류 응, YC, 앤트로픽까지: 2026년 12월 첫째 주 GitHub 트렌딩 TOP 12 총정리</span>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-6개-스킬을-하나의-홍보-파이프라인으로-배치하기">1. 6개 스킬을 하나의 홍보 파이프라인으로 배치하기</a></li>
+    <li><a href="#2-6대-마케팅-클로드-스킬-상세-분석">2. 6대 마케팅 클로드 스킬 상세 분석</a>
+      <ul>
+        <li><a href="#1-marketing-skills-coreyhaines31marketingskills--65300">1) Marketing Skills (<code>coreyhaines31/marketingskills</code>, ⭐ 65,300+)</a></li>
+        <li><a href="#2-social-media-research-scrapecreatorssocial-media-research-skills--9140">2) Social Media Research (<code>ScrapeCreators/social-media-research-skills</code>, ⭐ 9,140+)</a></li>
+        <li><a href="#3-app-store-screenshots-parthjadhavapp-store-screenshots--8180">3) App Store Screenshots (<code>ParthJadhav/app-store-screenshots</code>, ⭐ 8,180+)</a></li>
+        <li><a href="#4-aso-skills-appeekyaso-skills--2380">4) ASO Skills (<code>appeeky/aso-skills</code>, ⭐ 2,380+)</a></li>
+        <li><a href="#5-instagram-skills-sergebulaevinstagram-skills--1010">5) Instagram Skills (<code>sergebulaev/instagram-skills</code>, ⭐ 1,010+)</a></li>
+        <li><a href="#6-social-media-skills-social-media-skillsskills--530">6) Social Media Skills (<code>social-media-skills/skills</code>, ⭐ 530+)</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-6개를-한꺼번에-설치하기-전에-점검해야-할-2가지">3. 6개를 한꺼번에 설치하기 전에 점검해야 할 2가지</a></li>
+    <li><a href="#실전-적용-포인트">실전 적용 포인트</a></li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/skills/" class="badge badge-secondary">Skills</a>
+    <a href="/tags/agents/" class="badge badge-secondary">Agents</a>
+    <a href="/tags/claude-code/" class="badge badge-secondary">Claude-Code</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
