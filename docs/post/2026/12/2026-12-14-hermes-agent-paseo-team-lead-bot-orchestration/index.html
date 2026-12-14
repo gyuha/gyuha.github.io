@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'AI 봇을 비서에서 팀장으로 승진시키기: Hermes Agent와 Paseo로 구축하는 멀티 에이전트 조직 오케스트레이션'" />
+  <title>AI 봇을 비서에서 팀장으로 승진시키기: Hermes Agent와 Paseo로 구축하는 멀티 에이전트 조직 오케스트레이션  | 신규하 블로그</title>
+  <meta property="og:title" content="AI 봇을 비서에서 팀장으로 승진시키기: Hermes Agent와 Paseo로 구축하는 멀티 에이전트 조직 오케스트레이션" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-14"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-14-hermes-agent-paseo-team-lead-bot-orchestration/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="agents" />
+  
+  <meta property="og:tags" content="workflow" />
+  
+  <meta property="og:tags" content="automation" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-14-hermes-agent-paseo-team-lead-bot-orchestration/">
+          <h1>
+            AI 봇을 비서에서 팀장으로 승진시키기: Hermes Agent와 Paseo로 구축하는 멀티 에이전트 조직 오케스트레이션
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-14-hermes-agent-paseo-team-lead-bot-orchestration/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>AI 코딩 에이전트를 여러 개 동시에 돌리기 시작한 뒤 오히려 더 바빠진 경험이 있으신가요? 터미널 창마다 무엇을 시켰는지 기억하고, 한 에이전트의 결과를 복사해 다음 에이전트에게 붙여 넣으며, 수시로 뜨는 승인 팝업을 누르다 보면 결국 <strong>사람이 시스템의 병목</strong> 이 됩니다. 단테랩스(Dante Labs)의 영상에서는 이 문제를 해결하기 위해 <strong>헤르메스 에이전트(Hermes Agent)</strong> 를 단순 비서가 아닌 &ldquo;<strong>중간 관리자(팀장 봇) 운영 레이어</strong>&ldquo;로 승진시키고, 실제 실무 세션은 <strong>파세오(Paseo)</strong> ADE에서 Claude Code·Codex·Antigravity가 나누어 실행하는 멀티 에이전트 조직 설계와 실전 시연을 공개했습니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 YouTube 영상</strong>: <a href="https://youtu.be/giHJNHGjFGs?si=L-DvTU11AT4nNJpX">https://youtu.be/giHJNHGjFGs?si=L-DvTU11AT4nNJpX</a> (정규화 URL: <a href="https://www.youtube.com/watch?v=giHJNHGjFGs">https://www.youtube.com/watch?v=giHJNHGjFGs</a>, 채널: 단테랩스, 길이: 약 58분 21초 — 추출 방식: <code>youtube_transcript_api</code> 수동 한국어 자막 및 영상 설명란 파싱)</li>
+<li><strong>영상에서 언급된 공식 참고 자료</strong>:
+<ul>
+<li>Hermes Agent 공식 문서: <a href="https://hermes-agent.nousresearch.com/docs">https://hermes-agent.nousresearch.com/docs</a></li>
+<li>Hermes Agent GitHub: <a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+<li>Paseo(파세오) 공식 사이트: <a href="https://paseo.sh">https://paseo.sh</a></li>
+<li>Paseo GitHub: <a href="https://github.com/getpaseo/paseo">https://github.com/getpaseo/paseo</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="1-ai가-나를-더-바쁘게-만드는-역설과-ai-업무-4단계">1. AI가 나를 더 바쁘게 만드는 역설과 AI 업무 4단계</h2>
+<p>AI 에이전트 덕분에 혼자서도 훨씬 많은 일을 처리할 수 있게 되었지만, 역설적으로 &ldquo;<strong>Capa(역량)가 주는 도파민</strong>&rdquo; 때문에 일을 더 벌리고 표면적이 넓어지면서 관리 포인트가 폭증하는 악순환이 발생합니다(<a href="https://youtu.be/giHJNHGjFGs?t=31">00:31</a>). 단테는 최근 여러 기업이 앞다퉈 봇 서비스를 내놓는 진짜 이유가 &ldquo;개인 비서&quot;를 만들기 위해서가 아니라, <strong>광범위하고 다루기 어려워진 에이전트 환경을 관리할 운영체제(OS) 레이어</strong> 가 필요해졌기 때문이라고 진단합니다(<a href="https://youtu.be/giHJNHGjFGs?t=70">01:10</a>).</p>
+<p>운영체제가 CPU 위의 프로세스들을 스케줄링하고 메모리를 관리하듯, AI 에이전트 세계의 운영 레이어는 작업을 병렬로 위임하고 모니터링하며 컨펌과 메모리를 관리하는 &ldquo;<strong>AI를 또 다른 AI가 관리하는 구조</strong>&ldquo;를 뜻합니다(<a href="https://youtu.be/giHJNHGjFGs?t=83">01:23</a>). 따라서 봇을 단순 비서로만 쓰면 잠재력의 10%도 못 쓰는 셈입니다(<a href="https://youtu.be/giHJNHGjFGs?t=107">01:47</a>).</p>
+<p>영상에서는 AI와 일하는 방식을 실력 서열이 아닌 <strong>작업 방식의 4단계</strong> 로 구분합니다(레벨 4로 일하는 사람도 필요하면 레벨 1에서 아이디어를 얻어 레벨 4로 넘기며 자유롭게 오갑니다, <a href="https://youtu.be/giHJNHGjFGs?t=175">02:55</a>).</p>
+<ol>
+<li><strong>레벨 1 — 묻고 답하기</strong> (<a href="https://youtu.be/giHJNHGjFGs?t=196">03:16</a>): ChatGPT 등에 질문하고 답을 받아 사람이 직접 보고서나 업무에 반영하는 단계입니다.</li>
+<li><strong>레벨 2 — 맡기고 계속 고치기 (릴레이)</strong> (<a href="https://youtu.be/giHJNHGjFGs?t=212">03:32</a>): 업무 파일을 넣고 MCP·플러그인·스킬 등을 활용해 &ldquo;이거 해 줘&rdquo;, &ldquo;이렇게 고쳐 줘&quot;를 반복하는 단계입니다. &ldquo;우리 회사 양식으로 분기 보고서 써 줘&quot;는 목표처럼 보이지만 <strong>잘됐는지 측정할 기준이 없는 &lsquo;니즈(Needs)&rsquo;</strong> 에 불과해, 매번 결과와 스타일이 달라지고 자율 루프가 돌지 못합니다(<a href="https://youtu.be/giHJNHGjFGs?t=234">03:54</a>).</li>
+<li><strong>레벨 3 — 목표와 계약 (하네스 엔지니어링)</strong> (<a href="https://youtu.be/giHJNHGjFGs?t=254">04:14</a>): 측정 가능한 목표를 두고 도구와 규칙을 <strong>계약(Contract)</strong> 으로 설계해 에이전트가 균질한 품질을 내도록 잡아주는 단계입니다. Claude Code나 Codex를 터미널에 여러 개 띄워 작업 폴더에 코드와 문서를 쌓아가며 일할 수 있지만, <strong>워커들은 인격도 관계도 없고 사용자의 목표와 성격을 모르기 때문에 결국 사람이 위에서 하나하나 지시하고 맥락을 매번 심어줘야 하는 한계</strong> 에 부딪힙니다(<a href="https://youtu.be/giHJNHGjFGs?t=313">05:13</a>).</li>
+<li><strong>레벨 4 — 조직 설계 (팀장 봇 도입)</strong> (<a href="https://youtu.be/giHJNHGjFGs?t=336">05:36</a>): 레벨 3의 계약 위에 <strong>이름과 역할·책임(R&amp;R)을 가진 봇</strong> 을 얹어, 사람이 워커를 일일이 상대하는 대신 팀장 봇에게 목표를 넘기고 AI가 AI를 돌리게 만드는 단계입니다.</li>
+</ol>
+<pre class="mermaid">flowchart TD
+    L1["레벨 1: 묻고 답하기<br>단발성 질의응답 · 사람이 직접 적용"] --> L2["레벨 2: 맡기고 계속 고치기<br>MCP·스킬 활용 · 측정 기준 없는 릴레이"]
+    L2 --> L3["레벨 3: 목표와 계약 (하네스 엔지니어링)<br>규칙·검증 기반 균질 품질 · 단, 워커 폭증 시 사람 병목"]
+    L3 --> L4["레벨 4: 조직 설계 (팀장 봇 레이어)<br>이름·R&R·메모리를 가진 중간 관리자가 워커 오케스트레이션"]</pre><hr>
+<h2 id="2-느슨한-결합-아키텍처-헤르메스운영-레이어--파세오인력사무소">2. 느슨한 결합 아키텍처: 헤르메스(운영 레이어) + 파세오(인력사무소)</h2>
+<p>단테의 실제 작업 화면은 왼쪽에 <strong>헤르메스 에이전트(Hermes Agent)</strong> 데스크톱 앱, 오른쪽에 <strong>파세오(Paseo)</strong> ADE(Agent Development Environment)를 띄워 두는 이중 구조로 구성되어 있습니다(<a href="https://youtu.be/giHJNHGjFGs?t=382">06:22</a>). 파세오 대신 Herdr나 Orca 같은 다른 ADE를 써도 메커니즘은 동일합니다(<a href="https://youtu.be/giHJNHGjFGs?t=392">06:32</a>).</p>
+<h3 id="왜-통합형-도구-대신-느슨하게-묶어-쓰는가">왜 통합형 도구 대신 느슨하게 묶어 쓰는가</h3>
+<p>헤르메스도 자체 에이전트 하네스를 갖고 있고, Orca처럼 앱 안에 봇을 내장한 통합형 ADE도 등장하고 있습니다. 그럼에도 둘을 분리해 외부에서 느슨하게 결합하는 이유는 <strong>특정 에이전트 하네스의 특성에 종속되지 않기 위해서</strong> 입니다(<a href="https://youtu.be/giHJNHGjFGs?t=573">09:33</a>, <a href="https://youtu.be/giHJNHGjFGs?t=681">11:21</a>).</p>
+<ul>
+<li><strong>왼쪽(헤르메스)</strong>: 프로필별로 여러 봇에게 고유한 페르소나와 메모리를 부여하는 봇 전문성에 강점이 있습니다. 팀장급 과업 분배와 맥락 관리만 전담합니다(<a href="https://youtu.be/giHJNHGjFGs?t=614">10:14</a>).</li>
+<li><strong>오른쪽(파세오)</strong>: 실제 실무를 뛰는 워커 세션을 필요할 때마다 공급해 주는 &ldquo;<strong>인력사무소</strong>&rdquo; 역할을 합니다(<a href="https://youtu.be/giHJNHGjFGs?t=708">11:48</a>). 워크스페이스와 Git 워크트리(Worktree) 단위로 여러 프로바이더 세션을 동시에 띄우고 PR을 관리할 수 있습니다(<a href="https://youtu.be/giHJNHGjFGs?t=1801">30:01</a>, <a href="https://youtu.be/giHJNHGjFGs?t=1928">32:08</a>).</li>
+</ul>
+<h3 id="작업-성격별-프로바이더모델effort기기-라우팅">작업 성격별 프로바이더·모델·Effort·기기 라우팅</h3>
+<p>파세오를 실무 워커 풀로 분리해 두면, 작업의 성격과 코드베이스 성숙도에 따라 <strong>프로바이더·모델 등급·추론 강도(Effort)·실행 서버 기기</strong> 를 세밀하게 라우팅할 수 있습니다(<a href="https://youtu.be/giHJNHGjFGs?t=452">07:32</a>–<a href="https://youtu.be/giHJNHGjFGs?t=572">09:32</a>).</p>
+<table>
+  <thead>
+      <tr>
+          <th>작업 유형</th>
+          <th>주요 프로바이더 / 모델 예시 (영상 기준)</th>
+          <th>라우팅 의도</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>팀장 봇 (매니저·대화·맥락 관리)</td>
+          <td>Gemini 4 Neon (헤르메스 기본 모델)</td>
+          <td>가성비와 글쓰기·정리 성능이 높아 매니저 역할에 적합</td>
+      </tr>
+      <tr>
+          <td>그린필드 설계·기획·브레인스토밍</td>
+          <td>Claude (Fable 5.2) / Codex (Astra 6.2)</td>
+          <td>코드베이스가 없는 초기 단계는 초고성능 추론 모델 투입</td>
+      </tr>
+      <tr>
+          <td>기존 코드베이스 기능 구현·검증</td>
+          <td>Codex / Claude (Opus 5.5, Sol, Terra, effort medium→low)</td>
+          <td>레퍼런스와 수정 범위가 명확하므로 한 단계 낮춰 비용·속도 최적화</td>
+      </tr>
+      <tr>
+          <td>요약·정리·반복 리서치</td>
+          <td>Terra, Luna, Haiku, Gemini Hydrogen</td>
+          <td>워크플로가 고정된 반복 업무는 경량 모델로 처리</td>
+      </tr>
+      <tr>
+          <td>멀티 기기 분산 실행</td>
+          <td>서버 장비 5~6대 중 작업 성격별 라우팅</td>
+          <td>로컬 리소스 분산 및 전용 환경 분리</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="핵심-연결-고리-파세오-cli와-스킬이-필요한-기술적-이유">핵심 연결 고리: 파세오 CLI와 스킬이 필요한 기술적 이유</h3>
+<p>Claude Code, Codex, Gemini CLI 같은 터미널 기반 에이전트 프로그램들은 <strong>살아 있는 대화형 세션에 외부 프로그램이 접속해 메시지를 연속 주입할 수 있는 공식 API를 열어 두지 않았습니다</strong>(<a href="https://youtu.be/giHJNHGjFGs?t=1372">22:52</a>). Claude Code의 <code>-p</code> 옵션처럼 비대화형 단발 호출은 가능하지만, 지속되는 세션에 대화를 이어가는 것과는 다릅니다(<a href="https://youtu.be/giHJNHGjFGs?t=1389">23:09</a>).</p>
+<p>파세오(및 Orca·Herdr)는 이 터미널 환경을 감싸고 외부에서 메시지를 입력해 엔터 키를 전송하는 과정을 시뮬레이션하며, 세션 생성·모델 지정·메시지 전송·작업 승인 같은 제어를 <strong>파세오 CLI</strong> 서브 커맨드로 노출합니다(<a href="https://youtu.be/giHJNHGjFGs?t=1334">22:14</a>, <a href="https://youtu.be/giHJNHGjFGs?t=1401">23:21</a>). 그리고 이 CLI 사용법을 에이전트가 읽을 수 있도록 문서화한 것이 <strong>파세오 스킬(Skill)</strong> 입니다(<a href="https://youtu.be/giHJNHGjFGs?t=1431">23:51</a>). 헤르메스 봇에 파세오 CLI와 스킬을 연결해 두면, 팀장 봇이 스킬을 참조해 CLI로 파세오 워커 세션을 직접 생성·지시·승인하는 통신이 완성됩니다(<a href="https://youtu.be/giHJNHGjFGs?t=1446">24:06</a>).</p>
+<pre class="mermaid">flowchart TD
+    User["사용자 (최종 의사결정)"] --> Hermes["Hermes Agent (운영 레이어)<br>팀장 봇 프로필 · SOUL.md · 조직 규칙 · 공통 메모리"]
+    Hermes -->|"Paseo Skill 참조 → CLI 호출<br>(세션 생성 · 메시지 주입 · permit allow)"| Paseo["Paseo ADE (인력사무소)<br>터미널 래핑 · 워크트리 · Tasks 보드"]
+    Paseo --> W1["Claude Code 세션<br>기획 · 복잡한 구현 · 버그 조사"]
+    Paseo --> W2["Codex 세션<br>대규모 코드베이스 구현 · PR · 독립 리뷰"]
+    Paseo --> W3["Antigravity / Gemini 세션<br>문서화 · 글쓰기 · 경량 반복 업무"]
+    Paseo -.->|"완료 상태 폴링 또는 역방향 트리거"| Hermes</pre><hr>
+<h2 id="3-팀장-봇-조직-설계-mece-분업-메모리-승인-에스컬레이션과-칸반-관제">3. 팀장 봇 조직 설계: MECE 분업, 메모리, 승인 에스컬레이션과 칸반 관제</h2>
+<p>프로젝트와 서브에이전트가 수평으로 늘어나면 사람은 &ldquo;어느 폴더에 무엇을 시켰는지&rdquo; 기억의 한계를 넘어서게 됩니다(<a href="https://youtu.be/giHJNHGjFGs?t=738">12:18</a>). 중간 관리자인 팀장 봇에게 세부 기억과 백로그 관리를 위임하면, 사용자는 각 팀장의 큰 진행 방향만 파악하면 됩니다(<a href="https://youtu.be/giHJNHGjFGs?t=783">13:03</a>).</p>
+<h3 id="이름-붙이기-mece-rr-그리고-적정-봇-수">이름 붙이기, MECE R&amp;R, 그리고 적정 봇 수</h3>
+<p>프로그래밍에서 변수와 함수에 이름을 붙여 인지 부하를 줄이듯, <strong>봇에게 이름을 붙이는 행위는 그 대상의 특성과 역할 범위를 사용자가 기억하기 위한 장치</strong> 입니다(<a href="https://youtu.be/giHJNHGjFGs?t=655">10:55</a>). 단테가 실제로 운영하는 조직은 중복과 누락이 없도록 <strong>MECE</strong> 하게 R&amp;R을 나눈 구성입니다(<a href="https://youtu.be/giHJNHGjFGs?t=820">13:40</a>–<a href="https://youtu.be/giHJNHGjFGs?t=928">15:28</a>):</p>
+<ul>
+<li><strong>개발 1·2·3팀장</strong> (<code>마일로</code>, <code>테오</code>, <code>쿼카</code>): 개발 프로젝트 분담</li>
+<li><strong>유튜브 총괄</strong> (<code>로언</code>): 조사·편집·영상 관리·배포·제작</li>
+<li><strong>총무·비서</strong> (<code>루미</code>): 메일 관리, 일정 및 각종 스케줄</li>
+<li><strong>홍보·마케팅</strong> (<code>리오</code>): SNS 관리 및 홍보</li>
+<li><strong>디자이너</strong> (<code>미라</code>): 회사 디자인 시스템 전담(단테는 디자이너 봇은 반드시 분리할 것을 권장)</li>
+<li><strong>리서처</strong> (<code>세이지</code>): 리서치 전담</li>
+<li><strong>인사·인프라·조직 규칙 대장</strong> (<code>아틀라스</code>): 전체 봇 추가 고용/퇴사, 서버 장비 5~6대 인프라 관리, 조직 규칙 총괄</li>
+<li><strong>임시 계약직</strong> (<code>찰스</code>): 프로젝트 종료 시 해산하는 한시적 임무 전담</li>
+<li><strong>교육 전문가</strong> (<code>코라</code>): 강의 및 교육 자료 제작</li>
+</ul>
+<p>봇을 50~100개씩 만드는 것은 조직 관리 취지에 어긋납니다(<a href="https://youtu.be/giHJNHGjFGs?t=935">15:35</a>). 현실 조직에서도 직속 팀원이 5명을 넘으면 관리가 아니라 행정 처리가 되듯, <strong>내가 기억하고 피드백할 수 있는 적정 수</strong> 를 유지하고 일이 많으면 팀장을 늘리기보다 기존 팀장의 권한 범위를 넓히는 편이 낫습니다(<a href="https://youtu.be/giHJNHGjFGs?t=946">15:46</a>–<a href="https://youtu.be/giHJNHGjFGs?t=978">16:18</a>).</p>
+<h3 id="상호-기억-강제-핸드오프와-tft-그룹-세션">상호 기억, 강제 핸드오프와 TFT 그룹 세션</h3>
+<ul>
+<li><strong>공통 사용자 메모리 + 스케줄</strong>: 사용자가 봇을 기억하는 것만큼 봇도 사용자의 경력·현재 프로젝트·상황을 공통 메모리로 알아야 합니다. 여기에 헤르메스의 스케줄 기능을 붙이면 피클(Pickle)이나 키링(Keyring) 같은 최신 봇 서비스처럼 <strong>먼저 말을 걸어 챙겨주는 능동적 경험</strong> 도 맞춤형으로 구현할 수 있습니다(<a href="https://youtu.be/giHJNHGjFGs?t=980">16:20</a>–<a href="https://youtu.be/giHJNHGjFGs?t=1041">17:21</a>).</li>
+<li><strong>공통 폴더 조직 규칙과 전문성 보호</strong>: 공통 폴더에 마크다운으로 조직 규정을 작성해 모든 세션 시작 시 로드되도록 하네스를 걸어 둡니다. 만약 사용자가 개발팀장 마일로에게 &ldquo;디자인 좀 만들어 줘&quot;라고 잘못 요청하면, 마일로가 직접 처리하지 않고 디자이너 미라에게 <strong>자동 핸드오프</strong> 합니다(<a href="https://youtu.be/giHJNHGjFGs?t=1055">17:35</a>–<a href="https://youtu.be/giHJNHGjFGs?t=1085">18:05</a>). 한 봇이 이것저것 다 처리하면 제너럴한 봇으로 퇴화하고 피드백과 스킬이 축적되지 않기 때문입니다(<a href="https://youtu.be/giHJNHGjFGs?t=1108">18:28</a>–<a href="https://youtu.be/giHJNHGjFGs?t=1130">18:50</a>).</li>
+<li><strong>그룹 세션(TFT)</strong>: 디자인·프론트엔드·리서치가 동시에 필요한 프로젝트라면 슬랙 채널처럼 <code>미라</code>, <code>마일로</code>, <code>세이지</code> 를 한 방에 초대해 협업하는 그룹 세션을 엽니다(<a href="https://youtu.be/giHJNHGjFGs?t=1135">18:55</a>).</li>
+</ul>
+<h3 id="피라미드형-승인-에스컬레이션hitl과-칸반-보드-관제">피라미드형 승인 에스컬레이션(HITL)과 칸반 보드 관제</h3>
+<p>파세오 세션은 <code>Always Ask</code>, <code>Accept File Edits</code>, <code>Auto</code>, <code>Plan Mode</code> 등의 모드에 따라 실행 중 수시로 승인 요청을 띄웁니다(<a href="https://youtu.be/giHJNHGjFGs?t=1176">19:36</a>). 이를 사람이 전부 누르면 병목이 되므로, <strong>일상적·가역적 승인은 팀장 봇이 <code>paseo permit allow</code> 로 대신 처리하고, 머지·배포처럼 되돌리기 어려운 중요 결정만 사람에게 에스컬레이션</strong> 하는 피라미드형 HITL(Human-in-the-Loop) 구조를 잡습니다(<a href="https://youtu.be/giHJNHGjFGs?t=1189">19:49</a>–<a href="https://youtu.be/giHJNHGjFGs?t=1227">20:27</a>).</p>
+<p>또한 파세오에 <strong>Better Paseo</strong> (Tasks 칸반 보드 제공)와 <strong>Progress</strong> (호스트 진행 절차 대시보드 제공) 플러그인을 설치하면 모든 세션을 진행 중·대기·완료·실패 카드로 한눈에 볼 수 있습니다(<a href="https://youtu.be/giHJNHGjFGs?t=1251">20:51</a>, <a href="https://youtu.be/giHJNHGjFGs?t=1958">32:38</a>–<a href="https://youtu.be/giHJNHGjFGs?t=2028">33:48</a>). 카드가 많아져도 혼동하지 않도록 조직 규칙에 &ldquo;<strong>세션 생성 시 반드시 세션 레이블에 담당 팀장 이름과 작업 주제를 기록할 것</strong>&ldquo;이라는 한 줄을 추가해 관제 효율을 극대화합니다(<a href="https://youtu.be/giHJNHGjFGs?t=1293">21:33</a>).</p>
+<pre class="mermaid">flowchart TD
+    Worker["Paseo 실무 세션<br>도구 실행 · 파일 수정 · 커밋 · 머지 요청"] --> Check{"작업 중요도 및<br>가역성 판단"}
+    Check -->|"일상적 · 가역적 작업<br>(테스트 실행 · 읽기 · 로컬 수정)"| Lead["팀장 봇 자동 승인<br>(paseo permit allow)"]
+    Lead --> Next["작업 계속 진행<br>완료 시 폴링/트리거로 다음 릴레이"]
+    Check -->|"고위험 · 불가역적 작업<br>(PR 머지 · 서버 배포)"| Human["사용자 에스컬레이션 (HITL)<br>최종 검토 및 승인"]
+    Human -->|"승인"| Deploy["머지 · 테스트 · 배포 실행"]</pre><hr>
+<h2 id="4-룸레인roomlane-실전-시연-자연어-조직-세팅부터-독립-리뷰배포까지">4. 룸레인(RoomLane) 실전 시연: 자연어 조직 세팅부터 독립 리뷰·배포까지</h2>
+<p>영상 후반부(PART 2, <a href="https://youtu.be/giHJNHGjFGs?t=1487">24:47</a>–<a href="https://youtu.be/giHJNHGjFGs?t=3220">53:40</a>)에서는 일부러 중복 예약 버그를 심어 둔 더미 회의실 예약 앱 <strong>룸레인(RoomLane)</strong> 을 대상으로 전체 흐름을 실시간 시연합니다.</p>
+<h3 id="자연어로-3인-팀장-조직과-라우팅-규칙-세팅하기">자연어로 3인 팀장 조직과 라우팅 규칙 세팅하기</h3>
+<p>헤르메스 1.0 UI에서 복잡한 설정 파일을 직접 편집하는 대신, 기본 봇에게 자연어 프롬프트 두 번으로 팀과 규칙을 세팅합니다(<a href="https://youtu.be/giHJNHGjFGs?t=2150">35:50</a>–<a href="https://youtu.be/giHJNHGjFGs?t=2472">41:12</a>):</p>
+<ol>
+<li><strong>팀장 봇 3명 생성</strong>: <code>하루</code>(운영팀장), <code>모아</code>(QA팀장), <code>이든</code>(개발팀장)을 만들고 각자의 <code>SOUL.md</code> 에 역할과 &ldquo;<strong>직접 실무를 처리하지 말고 파세오 세션에 위임하라</strong>&ldquo;는 원칙을 저장합니다(<a href="https://youtu.be/giHJNHGjFGs?t=2161">36:01</a>–<a href="https://youtu.be/giHJNHGjFGs?t=2255">37:35</a>).</li>
+<li><strong>공통 조직 규칙 전파</strong>: 하루에게 공통 규칙을 지시하자, 하루가 각 봇의 <code>SOUL.md</code> 를 수정하고 <code>Waiting on teammates</code> 상태로 이든·모아에게 팀 메시지를 보내 규칙을 자동 공유·확인한 뒤 최종 보고합니다(<a href="https://youtu.be/giHJNHGjFGs?t=2398">39:58</a>–<a href="https://youtu.be/giHJNHGjFGs?t=2472">41:12</a>). 적용된 핵심 규칙은 다음과 같습니다(<a href="https://youtu.be/giHJNHGjFGs?t=2294">38:14</a>–<a href="https://youtu.be/giHJNHGjFGs?t=2388">39:48</a>):
+<ul>
+<li><strong>모델 라우팅</strong>: 운영 정리는 <code>Sonnet</code> (읽기 전용), 버그 조사는 <code>Opus</code>, 코드 수정·PR 생성은 <code>Codex GPT-6.2 Astra</code>, PR 독립 리뷰는 <strong>작성 세션과 분리된 별도 <code>Codex GPT-6.2 Astra</code> 세션</strong> 사용(미지원 모델일 경우 몰래 바꾸지 말고 보고)</li>
+<li><strong>세션 레이블</strong>: 담당 팀장과 작업 주제를 파세오 세션 레이블에 명시</li>
+<li><strong>핸드오프 &amp; HITL</strong>: 자기 과업 밖의 일은 담당 팀장에게 위임, 머지와 배포는 반드시 사용자 승인</li>
+</ul>
+</li>
+</ol>
+<h3 id="중복-예약-버그issue-42-해결-릴레이-전-과정">중복 예약 버그(ISSUE-42) 해결 릴레이 전 과정</h3>
+<p>앱에서 회의실 A 10:00 김철수 님 &ldquo;제품 리뷰&rdquo; 예약이 잡혀 있는데도 10:30~11:30 이영희 님 &ldquo;기획 회의&quot;가 중복 등록되는 버그를 확인한 뒤(<a href="https://youtu.be/giHJNHGjFGs?t=2486">41:26</a>), 단테는 운영팀장 <code>하루</code> 에게 단 한 번 의뢰합니다: <em>&ldquo;ISSUE-42.md와 에러 로그를 보고 원인을 확인해 수정 PR까지 준비하고, 고친 사람이 아닌 다른 세션의 리뷰를 받은 뒤 보고해 달라. 머지와 배포는 하지 마라.&rdquo;</em> (<a href="https://youtu.be/giHJNHGjFGs?t=2554">42:34</a>)</p>
+<pre class="mermaid">sequenceDiagram
+    actor User as 사용자 (단테)
+    participant Haru as 하루 (운영팀장 · Gemini Neon)
+    participant Moa as 모아 (QA팀장)
+    participant Eden as 이든 (개발팀장)
+    participant Paseo as Paseo 워커 세션들
+
+    User->>Haru: ISSUE-42 조사 → 수정 PR → 독립 리뷰 의뢰 (머지·배포 금지)
+    Haru->>Paseo: [Sonnet 5.5] 읽기 전용 운영 정리 세션 생성
+    Paseo-->>Haru: 운영 브리프 완료
+    Haru->>Moa: 버그 조사 및 재현 핸드오프
+    Moa->>Paseo: [Opus 5.5] QA 조사 세션 생성
+    Paseo-->>Moa: 중복 예약 원인 분석 및 재현 보고
+    Moa-->>Haru: 조사 완료 보고
+    Haru->>Eden: 개발 및 PR 생성 핸드오프 (이전 세션 컨텍스트 포함)
+    Eden->>Paseo: [Codex Astra] 개발 세션 생성 · 일상 권한 자동 승인(permit allow)
+    Eden->>User: PR 관련 중요 승인 요청 (HITL)
+    User-->>Eden: 승인
+    Eden-->>Haru: 수정 PR 준비 완료 보고
+    Haru->>User: 조직 규칙상 자체 리뷰 불가 → 진행 확인 요청
+    User-->>Haru: 리뷰 진행 지시
+    Haru->>Moa: 독립 PR 리뷰 핸드오프
+    Moa->>Paseo: [별도 Codex Astra] 작성자와 분리된 독립 리뷰·테스트 세션 실행
+    Paseo-->>Moa: Diff 검토 및 독립 테스트 통과
+    Moa-->>Haru: 리뷰 결과 보고
+    Haru->>User: 최종 머지·배포 승인 요청 (HITL)
+    User-->>Haru: 머지·배포 승인
+    Haru->>Eden: 머지 및 로컬 서버 배포 위임
+    Eden->>Paseo: 머지 · 로컬 메인 테스트 · 서버 재배포 완료
+    User->>User: 브라우저 직접 검증 (10:30 중복 거절 · 11:00 정상 등록 확인)</pre><p>시연 중 짚어 준 실무 포인트 두 가지가 특히 눈여겨볼 만합니다:</p>
+<ul>
+<li><strong>구조화된 프롬프트 자동 변환</strong>: 사용자가 팀장에게는 러프하게(심지어 음성으로) 지시해도, 팀장 봇이 파세오 세션에 넘길 때는 제약 사항과 이전 완료 세션의 컨텍스트 ID까지 포함한 구조화된 프롬프트로 엔지니어링해 전달합니다(<a href="https://youtu.be/giHJNHGjFGs?t=2771">46:11</a>, <a href="https://youtu.be/giHJNHGjFGs?t=2921">48:41</a>).</li>
+<li><strong>과잉 작업(Scope Creep) 주의</strong>: 요청이 매우 디테일하게 들어가다 보니 워커 에이전트가 완벽하게 처리하려다 의도보다 작업 범위를 넓히는 경향이 생길 수 있으므로, 이 부분은 중간 점검과 제약 조건으로 제어해 주어야 합니다(<a href="https://youtu.be/giHJNHGjFGs?t=2792">46:32</a>).</li>
+</ul>
+<hr>
+<h2 id="5-인지-부하를-줄이는-물리적-작업-환경-음성-채팅스트림덱saydo">5. 인지 부하를 줄이는 물리적 작업 환경: 음성 채팅·스트림덱·SayDo</h2>
+<p>영상 마지막(PART 3, <a href="https://youtu.be/giHJNHGjFGs?t=3221">53:41</a>–<a href="https://youtu.be/giHJNHGjFGs?t=3470">57:50</a>)에서는 에이전트 조직을 관리하는 데 드는 인간의 인지 에너지를 줄이기 위한 물리적·인터페이스 세팅 3가지를 공개합니다.</p>
+<ol>
+<li><strong>헤르메스 라이브(Hermes Live) 음성 채팅 플러그인</strong> (<a href="https://youtu.be/giHJNHGjFGs?t=3231">53:51</a>): 모든 헤르메스 봇 프로필과 동시에 말하고 들을 수 있는 실시간 전이중(Full-duplex) 음성 채팅 플러그인을 직접 개발해, <strong>울란지 바이브 키(Ulanzi Vibe Key)</strong> 와 연결했습니다. 키보드 대신 실제 팀장들과 대화하듯 업무를 지시합니다.</li>
+<li><strong>커스텀 스트림덱(Stream Deck)</strong> (<a href="https://youtu.be/giHJNHGjFGs?t=3289">54:49</a>): 헤르메스 봇 호출 버튼, 자주 쓰는 프롬프트와 앱, 그리고 <strong>하단에는 사용 중인 LLM 프로바이더별 실시간 사용량 모니터링 키</strong> 를 직접 개발해 배치했습니다. 페이지별 원클릭 스위칭으로 바이브 코딩 중 컨텍스트 전환 비용을 줄입니다.</li>
+<li><strong>자체 개발 음성 전사 앱 <code>SayDo</code></strong> (<a href="https://youtu.be/giHJNHGjFGs?t=3347">55:47</a>): 의도를 키보드로 치다 보면 인사이트가 날아가는 문제를 해결하기 위해, 유료 음성 전사 앱(Typeless 등) 대신 <strong>본인 API 키를 연결해 쓴 만큼만 내거나 로컬 머신에서 무료로 돌릴 수 있는 받아쓰기 앱 <code>SayDo</code></strong> 를 직접 만들어 사용 중이며 추후 무료 배포를 준비하고 있습니다.</li>
+</ol>
+<pre class="mermaid">flowchart LR
+    Voice["음성 인터페이스<br>Hermes Live (전이중) · Ulanzi Vibe Key · SayDo"] --> Desk["물리 관제 레이어<br>Stream Deck (봇 호출 · 프롬프트 · 프로바이더 사용량)"]
+    Desk --> Org["Hermes 팀장 봇 조직<br>맥락 · 백로그 · 핸드오프 · 일상 승인"]
+    Org --> Workers["Paseo 멀티 프로바이더 워커<br>Claude · Codex · Antigravity"]
+    Workers --> Gate["사용자 최종 판단 지점<br>머지 · 배포 · 브라우저 검증"]</pre><hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>봇의 재정의</strong>: AI 봇은 단순 개인 비서가 아니라 병렬 위임·모니터링·컨펌·메모리를 담당하는 <strong>에이전트 운영체제(OS) 레이어</strong> 입니다.</li>
+<li><strong>레벨 4 조직 설계</strong>: 측정 기준이 없는 릴레이(레벨 2)와 워커가 폭증해 사람이 병목이 되는 하네스(레벨 3)를 넘어, <strong>이름과 MECE R&amp;R을 가진 소수의 팀장 봇(5명 내외 중심)</strong> 이 실무 세션을 관리하도록 피라미드 구조를 짜야 합니다.</li>
+<li><strong>느슨한 결합과 라우팅</strong>: <strong>Hermes Agent</strong>(매니저·메모리)와 <strong>Paseo</strong>(CLI/스킬로 제어되는 멀티 프로바이더 워커 풀)를 분리하면 특정 하네스에 종속되지 않고 작업 성격별로 Claude·Codex·Gemini 모델과 추론 강도(Effort), 실행 기기까지 최적화할 수 있습니다.</li>
+<li><strong>품질과 안전장치의 핵심</strong>: ① 공통 마크다운 조직 규칙과 강제 핸드오프(전문성 보호), ② 작성 세션과 분리된 독립 PR 리뷰 세션, ③ 일상 권한은 팀장 자동 승인(<code>paseo permit allow</code>)·불가역 작업(머지·배포)만 사람에게 올리는 피라미드 HITL, ④ <code>Better Paseo</code> 칸반 보드와 세션 레이블 규칙이 운영 안정성을 결정합니다.</li>
+<li><strong>인지 강화 인터페이스</strong>: 전이중 음성 채팅(<code>Hermes Live</code>), 스트림덱(봇 호출·사용량 모니터링), 로컬/BYOK 받아쓰기 앱(<code>SayDo</code>)은 &ldquo;어느 창에서 누구에게 무엇을 시켰는지&rdquo; 머릿속에 들고 있는 인지 부하를 최소화하는 장치입니다.</li>
+</ul>
+<h2 id="결론">결론</h2>
+<p>좋은 AI 봇은 일을 끝없이 벌려 사람을 더 바쁘게 만드는 봇이 아니라, <strong>필요할 때 이름을 부르면 지난 맥락을 기억한 채 이어서 일하고, 자기 범위를 벗어나면 동료 팀장에게 넘겨주며, 사람에게는 최종 판단 지점만 깔끔하게 올려주는 봇</strong> 입니다(<a href="https://youtu.be/giHJNHGjFGs?t=3435">57:15</a>). 여러 에이전트 창 사이에서 여전히 메시지를 복사해 옮기고 있다면, 당장 거대한 조직을 만들기보다 룸레인 시연처럼 <code>운영·QA·개발</code> 3명의 팀장 봇과 공통 규칙, 그리고 독립 리뷰·승인 게이트부터 작게 도입해 보는 것이 가장 확실한 출발점입니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 14일 07시 20분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-13-ai-music-production-agent-skills-10-projects/" rel="prev">
+        <span>AI 음악 제작 에이전트 스킬 10선: 작곡·DAW 제어·DSP 믹싱부터 청취 평가 하네스까지</span>
+      </a>
+    </li>
+     
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-ai가-나를-더-바쁘게-만드는-역설과-ai-업무-4단계">1. AI가 나를 더 바쁘게 만드는 역설과 AI 업무 4단계</a></li>
+    <li><a href="#2-느슨한-결합-아키텍처-헤르메스운영-레이어--파세오인력사무소">2. 느슨한 결합 아키텍처: 헤르메스(운영 레이어) + 파세오(인력사무소)</a>
+      <ul>
+        <li><a href="#왜-통합형-도구-대신-느슨하게-묶어-쓰는가">왜 통합형 도구 대신 느슨하게 묶어 쓰는가</a></li>
+        <li><a href="#작업-성격별-프로바이더모델effort기기-라우팅">작업 성격별 프로바이더·모델·Effort·기기 라우팅</a></li>
+        <li><a href="#핵심-연결-고리-파세오-cli와-스킬이-필요한-기술적-이유">핵심 연결 고리: 파세오 CLI와 스킬이 필요한 기술적 이유</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-팀장-봇-조직-설계-mece-분업-메모리-승인-에스컬레이션과-칸반-관제">3. 팀장 봇 조직 설계: MECE 분업, 메모리, 승인 에스컬레이션과 칸반 관제</a>
+      <ul>
+        <li><a href="#이름-붙이기-mece-rr-그리고-적정-봇-수">이름 붙이기, MECE R&amp;R, 그리고 적정 봇 수</a></li>
+        <li><a href="#상호-기억-강제-핸드오프와-tft-그룹-세션">상호 기억, 강제 핸드오프와 TFT 그룹 세션</a></li>
+        <li><a href="#피라미드형-승인-에스컬레이션hitl과-칸반-보드-관제">피라미드형 승인 에스컬레이션(HITL)과 칸반 보드 관제</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-룸레인roomlane-실전-시연-자연어-조직-세팅부터-독립-리뷰배포까지">4. 룸레인(RoomLane) 실전 시연: 자연어 조직 세팅부터 독립 리뷰·배포까지</a>
+      <ul>
+        <li><a href="#자연어로-3인-팀장-조직과-라우팅-규칙-세팅하기">자연어로 3인 팀장 조직과 라우팅 규칙 세팅하기</a></li>
+        <li><a href="#중복-예약-버그issue-42-해결-릴레이-전-과정">중복 예약 버그(ISSUE-42) 해결 릴레이 전 과정</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-인지-부하를-줄이는-물리적-작업-환경-음성-채팅스트림덱saydo">5. 인지 부하를 줄이는 물리적 작업 환경: 음성 채팅·스트림덱·SayDo</a></li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/agents/" class="badge badge-secondary">Agents</a>
+    <a href="/tags/workflow/" class="badge badge-secondary">Workflow</a>
+    <a href="/tags/automation/" class="badge badge-secondary">Automation</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
