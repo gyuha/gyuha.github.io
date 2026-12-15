@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog '클로드 코드·코덱스 멀티 에이전트 관리 앱 3종 비교: 오르카(Orca), 파세오(Paseo), T3 Code'" />
+  <title>클로드 코드·코덱스 멀티 에이전트 관리 앱 3종 비교: 오르카(Orca), 파세오(Paseo), T3 Code  | 신규하 블로그</title>
+  <meta property="og:title" content="클로드 코드·코덱스 멀티 에이전트 관리 앱 3종 비교: 오르카(Orca), 파세오(Paseo), T3 Code" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-14"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-14-orca-paseo-t3-code-multi-agent-apps-comparison/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="agents" />
+  
+  <meta property="og:tags" content="claude-code" />
+  
+  <meta property="og:tags" content="vibe-coding" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-14-orca-paseo-t3-code-multi-agent-apps-comparison/">
+          <h1>
+            클로드 코드·코덱스 멀티 에이전트 관리 앱 3종 비교: 오르카(Orca), 파세오(Paseo), T3 Code
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-14-orca-paseo-t3-code-multi-agent-apps-comparison/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>클로드 코드(Claude Code)와 코덱스(Codex)로 바이브 코딩을 하다 보면 터미널 창을 여러 개 띄워 두고 &ldquo;어디서 무엇이 돌고 있는지&rdquo; 일일이 확인하는 일이 금세 병목이 됩니다. 최근에는 단순한 멀티 창 관리를 넘어, 나만의 AI 개발 팀을 구성하거나 서로 다른 컴퓨터에 떠 있는 에이전트끼리 협업시키는 오픈소스 에이전트 관리 앱들이 빠르게 진화하고 있습니다. 유튜브 채널 <strong>AI학과 민둥이</strong> 의 실사용 비교 영상을 바탕으로 <strong>오르카(Orca)</strong>, <strong>파세오(Paseo)</strong>, <strong>T3 Code</strong> 3종(및 경량 대안 <strong>허더(Herdr)</strong>)의 핵심 기능과 아키텍처 차이를 정리했습니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 YouTube 영상</strong>: <a href="https://youtu.be/_RYYWmEcwUw?si=m3TiPODPNp7wRr2u">https://youtu.be/_RYYWmEcwUw?si=m3TiPODPNp7wRr2u</a> (정규화 URL: <a href="https://www.youtube.com/watch?v=_RYYWmEcwUw">https://www.youtube.com/watch?v=_RYYWmEcwUw</a>, 채널: AI학과 민둥이 | 요즘 AI 사용법, 길이: 약 8분 24초 — 추출 방식: <code>youtube_transcript_api</code> 자동 생성 한국어 자막 및 영상 설명란 파싱)</li>
+<li><strong>영상에서 소개된 공식 도구 링크</strong>:
+<ul>
+<li>오르카(Orca): <a href="https://orca.dev">https://orca.dev</a></li>
+<li>파세오(Paseo): <a href="https://paseo.sh">https://paseo.sh</a></li>
+<li>T3 Code: <a href="https://t3.codes">https://t3.codes</a></li>
+<li>허더(Herdr): <a href="https://herdr.dev">https://herdr.dev</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="1-오르카orca-개발부터-업무-자동화-봇까지-담는-올인원-환경">1. 오르카(Orca): 개발부터 업무 자동화 봇까지 담는 올인원 환경</h2>
+<p><strong>오르카(Orca)</strong> 는 Y 콤비네이터(Y Combinator) 출신 스타트업 스테이블리 AI(Stably AI)가 만든 올인원 오픈소스 에이전트 개발 도구입니다(<a href="https://youtu.be/_RYYWmEcwUw?t=48">00:48</a>). 클로드 코드, 코덱스뿐만 아니라 안티그래비티(Antigravity), 오픈코드(OpenCode) 등 다양한 에이전트를 한 앱에 연결해 쓸 수 있습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=56">00:56</a>).</p>
+<h3 id="화면-분할-디자인-모드-그리고-한국어-음성-입력">화면 분할, 디자인 모드, 그리고 한국어 음성 입력</h3>
+<p>오르카의 가장 큰 강점은 <strong>개발과 검증에 필요한 대부분의 작업을 하나의 앱 안에서 끝낼 수 있다</strong> 는 점입니다(<a href="https://youtu.be/_RYYWmEcwUw?t=64">01:04</a>).</p>
+<ul>
+<li><strong>유연한 레이아웃과 오케스트레이션</strong>: 터미널과 채팅 UI를 자유롭게 전환할 수 있으며, 여러 에이전트 작업 화면·수정된 코드(Diff)·내장 브라우저를 원하는 대로 분할 배치합니다. 왼쪽 사이드바에서 프로젝트·워크스페이스별 에이전트 상태를 한눈에 확인하고, <strong>오케스트레이션 스킬</strong> 로 총괄 에이전트가 하위 에이전트에게 작업을 분배하도록 구성할 수 있습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=70">01:10</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=92">01:32</a>).</li>
+<li><strong>내장 브라우저 디자인 모드 &amp; 모바일 에뮬레이터</strong>: 내장 브라우저의 디자인 모드에서 수정하고 싶은 UI 요소를 클릭하면 <strong>해당 요소의 HTML, CSS, 스크린샷이 에이전트에게 자동으로 함께 전달</strong> 됩니다. 여러 위치에 수정 사항을 모아 한 번에 요청하거나 코드에 직접 코멘트를 남길 수 있고, 에이전트가 직접 브라우저를 조작해 기능을 테스트하거나 모바일 에뮬레이터로 앱 개발을 검증할 수도 있습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=95">01:35</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=120">02:00</a>).</li>
+<li><strong>백그라운드 유지 &amp; 한국어 음성 입력</strong>: 앱을 닫아도 에이전트가 백그라운드에서 계속 작업하며, 음성 입력 시 다양한 음성 모델을 고를 수 있고 자주 쓰는 개발 용어 등록 및 &ldquo;음, 어&rdquo; 같은 군말 제거를 지원해 한국어 인식 만족도가 높다는 평가를 받았습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=120">02:00</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=139">02:19</a>).</li>
+</ul>
+<h3 id="오르카-봇orca-bot-개발을-넘어선-ai-팀-자동화">오르카 봇(Orca Bot): 개발을 넘어선 AI 팀 자동화</h3>
+<p>최근 오르카가 주력으로 내세우는 기능은 <strong>오르카 봇</strong> 입니다(<a href="https://youtu.be/_RYYWmEcwUw?t=141">02:21</a>). 오픈클로(OpenClaw)나 헤르메스 에이전트(Hermes Agent)와 유사하게 역할별 봇을 만들고 메모리 기능을 부여할 수 있으며, <strong>기존 헤르메스에서 쓰던 봇을 그대로 가져오는 것도 가능</strong> 합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=145">02:25</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=158">02:38</a>).</p>
+<p>메일·일정 관리 봇, 프로젝트 총괄 봇, 코드 리뷰 봇으로 AI 팀을 짜고, 개발 팀장 봇에게 기능을 요청하면 봇이 직접 워크스페이스를 열어 클로드 코드나 코덱스에 작업을 분배합니다. 스케줄 실행과 Slack·GitHub·Linear 연동을 지원해 개발 외 업무 자동화까지 아우르지만, 기능이 방대한 만큼 <strong>다소 무겁게 느껴질 수 있다는 점</strong> 이 트레이드오프입니다(<a href="https://youtu.be/_RYYWmEcwUw?t=160">02:40</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=189">03:09</a>, <a href="https://youtu.be/_RYYWmEcwUw?t=475">07:55</a>).</p>
+<pre class="mermaid">flowchart TD
+    Input["사용자 입력<br>채팅 · 터미널 · 한국어 음성(군말 제거) · 디자인 모드(HTML/CSS/캡처)"] --> Orca["Orca 올인원 앱"]
+    Orca --> Bot["Orca Bot (메모리 · 스케줄 · Hermes 봇 가져오기)<br>개발 팀장 · 코드 리뷰 · 일정 관리"]
+    Bot --> Agents["워크스페이스별 멀티 에이전트<br>Claude Code · Codex · Antigravity · OpenCode"]
+    Agents --> Verify["내장 브라우저 자동 테스트 · 모바일 에뮬레이터"]
+    Bot <--> Ext["외부 서비스 연동<br>Slack · GitHub · Linear"]</pre><hr>
+<h2 id="2-파세오paseo-데몬-분리로-어디서든-원격분산-협업하는-에이전트-환경">2. 파세오(Paseo): 데몬 분리로 어디서든 원격·분산 협업하는 에이전트 환경</h2>
+<p><strong>파세오(Paseo)</strong> 는 스페인어로 &ldquo;산책&quot;이라는 뜻으로, 개발자가 산책하면서도 에이전트에게 일을 시키고 싶어서 만든 오픈소스 도구입니다(1인 전업 개발자 주도, <a href="https://youtu.be/_RYYWmEcwUw?t=202">03:22</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=215">03:35</a>). 기본적인 멀티 에이전트·워크스페이스·Git 워크트리·터미널 세션 불러오기 기능을 갖추고 있으며, 채팅 UI가 기본이라 이미지 확인과 긴 대화 읽기에 편합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=217">03:37</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=238">03:58</a>).</p>
+<h3 id="데몬-분리-아키텍처-docker--mesh-그리고-paseo-hub">데몬 분리 아키텍처, Docker + Mesh, 그리고 Paseo Hub</h3>
+<p>파세오가 다른 도구와 뚜렷하게 갈리는 지점은 <strong>실행 데몬(Daemon)과 UI 앱의 분리</strong> 입니다(<a href="https://youtu.be/_RYYWmEcwUw?t=276">04:36</a>).</p>
+<ul>
+<li><strong>어디서든 이어가는 원격 제어</strong>: 데몬을 백그라운드에서 계속 켜 두면 데스크톱 앱을 닫아도 휴대폰이나 웹 브라우저에서 바로 데몬에 붙어 작업을 이어갈 수 있습니다. 집과 회사 컴퓨터의 데몬을 호스트로 등록해 앱 하나에서 여러 기기의 에이전트를 통합 관리합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=281">04:41</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=296">04:56</a>).</li>
+<li><strong>에이전트 간 협업 &amp; Docker + Paseo Mesh</strong>: 클로드 코드에게 코덱스 에이전트 두 개를 띄워 병렬 작업을 맡기고, 각 에이전트의 대화를 실시간으로 보며 개입할 수 있습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=263">04:23</a>). 여기에 <strong>Docker</strong> 로 한 컴퓨터에 여러 독립 실행 환경을 만들고 <strong>파세오 메시(Paseo Mesh)</strong> 플러그인을 더하면, 서로 다른 컴퓨터나 컨테이너에 있는 에이전트끼리 메시지를 주고받으며 작업을 위임합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=298">04:58</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=313">05:13</a>).</li>
+<li><strong>파세오 허브(Paseo Hub)</strong>: GitHub, Slack, Discord 같은 외부 서비스에서 내 컴퓨터의 에이전트를 원격 실행합니다. 예를 들어 GitHub 새 이슈가 올라오면 자동 분석을 시작하거나, Slack에서 버그 수정을 요청하면 로컬 클로드 코드·코덱스가 코드를 고쳐 PR을 올린 뒤 결과를 다시 Slack으로 보고합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=314">05:14</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=336">05:36</a>).</li>
+</ul>
+<h3 id="실사용-시-확인된-아쉬운-점">실사용 시 확인된 아쉬운 점</h3>
+<p>영상의 직접 테스트 기준 두 가지 제약이 지적되었습니다:</p>
+<ul>
+<li>영상 파일 첨부 시 <strong>50MB 용량 제한</strong> 이 존재합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=238">03:58</a>).</li>
+<li>음성 입력과 양방향 음성 대화 모드를 지원하지만, <strong>한국어 인식률이 떨어지고 음성 답변도 영어식 발음으로 출력되어</strong> 한국어 실무 활용에는 한계가 있습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=248">04:08</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=261">04:21</a>).</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    Remote["모바일 · 웹 브라우저"] --> DaemonA["집 PC Paseo Daemon"]
+    Remote --> DaemonB["회사 PC Paseo Daemon"]
+    Hub["Paseo Hub<br>GitHub 이슈 · Slack · Discord"] --> DaemonA
+    DaemonA <-->|"Paseo Mesh 플러그인<br>원격 에이전트 간 메시지·위임"| DaemonB
+    DaemonA --> Docker["Docker 독립 환경 · Git Worktree<br>Claude Code · Codex 병렬 실행"]</pre><hr>
+<h2 id="3-t3-code-채팅-중심-ui-실시간-협업-그리고-커밋-전-작업-마이그레이션">3. T3 Code: 채팅 중심 UI, 실시간 협업, 그리고 커밋 전 작업 마이그레이션</h2>
+<p><strong>T3 Code</strong> 는 유명 개발 유튜버 테오(Theo)가 만든 오픈소스 도구로, &ldquo;이제 터미널에서 일하지 않는다&quot;는 철학 아래 <strong>깔끔한 채팅 UI 중심 개발 환경</strong> 을 추구합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=337">05:37</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=360">06:00</a>). 멀티 에이전트 연결, 이전 대화 불러오기, 코드 리뷰, 내장 브라우저, 모바일 에뮬레이터 등 기본기를 모두 갖추면서 <strong>소통·협업·기기 이동 경험</strong> 에 특화된 기능들을 제공합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=361">06:01</a>).</p>
+<ul>
+<li><strong>비주얼 리플라이즈(Visual Replies)</strong>: 에이전트 답변을 텍스트로만 보지 않고, <strong>다이어그램·차트·디자인 시안</strong> 등을 채팅창 안에서 바로 시각적으로 렌더링해 확인합니다(<a href="https://youtu.be/_RYYWmEcwUw?t=375">06:15</a>).</li>
+<li><strong>스냅샷(Snapshot)</strong>: 다른 앱을 보다가 <strong>양쪽 Shift 키를 동시에 누르면</strong> 현재 보고 있는 화면 캡처, 앱 이름, 텍스트 정보가 채팅창에 즉시 첨부됩니다. 에러 화면을 따로 캡처해 붙여 넣는 번거로움을 없애 줍니다(<a href="https://youtu.be/_RYYWmEcwUw?t=385">06:25</a>).</li>
+<li><strong>게스트 링크스(Guest Links)</strong>: 링크 하나만 공유하면 동료가 에이전트의 작업 과정을 실시간으로 함께 볼 수 있고, 호스트가 승인하면 <strong>상대방도 에이전트에게 직접 메시지를 보내 협업</strong> 할 수 있습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=401">06:41</a>).</li>
+<li><strong>T3 커넥트(T3 Connect)</strong>: 모바일·웹 연동과 함께 <strong>무료로 컴퓨터 3대까지 연결</strong> 합니다. 특히 진행 중인 작업을 다른 컴퓨터로 옮길 때 <strong>기존 대화 내역은 물론 아직 Git에 커밋하지 않은 코드 변경 사항까지 통째로 이전</strong> 해 줍니다. 영상에서는 맥북에서 코드를 작성하다가 우분투 컴퓨터로 작업을 그대로 옮겨 실제 로봇에서 테스트하는 시나리오를 예시로 들었습니다(<a href="https://youtu.be/_RYYWmEcwUw?t=417">06:57</a>–<a href="https://youtu.be/_RYYWmEcwUw?t=448">07:28</a>).</li>
+</ul>
+<pre class="mermaid">sequenceDiagram
+    actor Dev as 개발자 (MacBook)
+    actor Guest as 동료 (Guest Links)
+    participant T3 as T3 Code + T3 Connect
+    participant Ubuntu as Ubuntu 머신 (로봇 테스트)
+
+    Dev->>T3: 양쪽 Shift (Snapshot)로 오류 화면 즉시 첨부
+    T3-->>Dev: Visual Replies (다이어그램·차트·시안 렌더링)
+    Guest->>T3: 공유 링크로 실시간 관전 (승인 시 직접 메시지 참여)
+    Dev->>T3: 작업 마이그레이션 요청
+    T3->>Ubuntu: 대화 맥락 + Git 미커밋 코드 변경 사항 통째로 이전
+    Ubuntu-->>Dev: 실제 로봇 환경에서 테스트 이어서 진행</pre><hr>
+<h2 id="4-한눈에-비교하기--상황별-선택-가이드--경량-대안-허더">4. 한눈에 비교하기 &amp; 상황별 선택 가이드 (+ 경량 대안 허더)</h2>
+<p>영상에서 소개된 3종 도구와 마지막에 경량 대안으로 추천된 <strong>허더(Herdr)</strong> (<a href="https://youtu.be/_RYYWmEcwUw?t=479">07:59</a>)의 핵심 차이를 정리하면 다음과 같습니다.</p>
+<table>
+  <thead>
+      <tr>
+          <th>구분</th>
+          <th>오르카 (Orca)</th>
+          <th>파세오 (Paseo)</th>
+          <th>T3 Code</th>
+          <th>허더 (Herdr)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>핵심 지향점</strong></td>
+          <td>개발~업무 자동화 올인원</td>
+          <td>데몬 분리 기반 원격·분산 실행</td>
+          <td>채팅 중심 UI · 실시간 협업</td>
+          <td>가볍고 빠른 에이전트 관리</td>
+      </tr>
+      <tr>
+          <td><strong>UI 스타일</strong></td>
+          <td>터미널 ↔ 채팅 자유 전환 · 화면 분할</td>
+          <td>채팅 UI 기본 · 워크트리/터미널 지원</td>
+          <td>깔끔한 채팅 UI 중심</td>
+          <td>경량 관리 UI</td>
+      </tr>
+      <tr>
+          <td><strong>킬러 기능</strong></td>
+          <td>디자인 모드(HTML/CSS/캡처 자동 전달), Orca Bot(Hermes 봇 가져오기)</td>
+          <td>데몬 분리, 멀티 호스트, Docker+Mesh, Paseo Hub(Slack/GitHub)</td>
+          <td>Visual Replies, 양쪽 Shift Snapshot, Guest Links, T3 Connect(미커밋 변경 이전)</td>
+          <td>무거운 올인원 대비 빠른 반응성</td>
+      </tr>
+      <tr>
+          <td><strong>원격·멀티 기기</strong></td>
+          <td>백그라운드 유지 중심</td>
+          <td>모바일/웹 원격 접속 + 다중 호스트 + Mesh</td>
+          <td>T3 Connect (무료 3대, 미커밋 diff 포함 마이그레이션)</td>
+          <td>로컬 경량 중심</td>
+      </tr>
+      <tr>
+          <td><strong>음성·한국어</strong></td>
+          <td>군말 제거·용어 등록, 한국어 인식 양호</td>
+          <td>음성 대화 지원하나 한국어 인식·발음 아쉬움</td>
+          <td>스냅샷·시각 응답 등 텍스트/화면 소통 특화</td>
+          <td>—</td>
+      </tr>
+      <tr>
+          <td><strong>주의할 점</strong></td>
+          <td>기능이 많아 다소 무거움</td>
+          <td>영상 첨부 50MB 제한, 한국어 음성 품질</td>
+          <td>봇 자동화보다는 개발·협업 워크플로 중심</td>
+          <td>올인원 부가기능 최소</td>
+      </tr>
+  </tbody>
+</table>
+<pre class="mermaid">flowchart TD
+    Start["멀티 에이전트 관리 앱 선택"] --> Q1{"개발 + 봇 기반<br>업무 자동화까지 한 앱에서?"}
+    Q1 -->|"예"| Orca["Orca (오르카)<br>디자인 모드 · Orca Bot · 한국어 음성"]
+    Q1 -->|"아니오"| Q2{"외출·모바일 원격 실행과<br>Slack/GitHub·멀티 PC 자동화가 핵심?"}
+    Q2 -->|"예"| Paseo["Paseo (파세오)<br>데몬 분리 · Paseo Mesh · Paseo Hub"]
+    Q2 -->|"아니오"| Q3{"깔끔한 채팅 UI · 동료 실시간 협업<br>· 기기 간 미커밋 작업 이동?"}
+    Q3 -->|"예"| T3["T3 Code<br>Visual Replies · Guest Links · T3 Connect"]
+    Q3 -->|"아니오: 가볍고 빠른 도구"| Herdr["Herdr (허더)<br>경량 에이전트 관리 대안"]</pre><hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>오르카(Orca)</strong> 는 디자인 모드(HTML/CSS/스크린샷 자동 전달), 브라우저 자동 테스트·모바일 에뮬레이터, 한국어에 강한 음성 입력, 그리고 헤르메스 봇을 가져올 수 있는 <strong>오르카 봇</strong> 까지 갖춘 <strong>올인원 개발·자동화 앱</strong> 입니다.</li>
+<li><strong>파세오(Paseo)</strong> 는 <strong>데몬과 UI의 분리</strong> 를 바탕으로 데스크톱을 닫아도 모바일·웹에서 이어가고, 멀티 호스트·Docker·<strong>Paseo Mesh</strong>·<strong>Paseo Hub</strong>(GitHub/Slack/Discord 트리거)로 <strong>원격·분산 에이전트 자동화</strong> 에 가장 강합니다(단, 한국어 음성 인식/발음과 영상 50MB 제한은 유의).</li>
+<li><strong>T3 Code</strong> 는 깔끔한 채팅 UI 위에 <strong>Visual Replies</strong>(다이어그램·시안 렌더링), <strong>양쪽 Shift Snapshot</strong>, <strong>Guest Links</strong>(실시간 공동 작업), <strong>T3 Connect</strong>(무료 3대 연결 및 <strong>미커밋 Git 변경 사항 포함 작업 이전</strong>)로 <strong>소통과 협업, 기기 간 개발 이동 경험</strong> 을 극대화했습니다.</li>
+<li>올인원 도구가 무겁게 느껴진다면 경량 대안인 <strong>허더(Herdr)</strong> 를 함께 검토할 수 있습니다.</li>
+</ul>
+<h2 id="결론">결론</h2>
+<p>세 도구 모두 무료 오픈소스이면서 클로드 코드와 코덱스를 한 화면에서 병렬 관리하는 기본기를 이미 넘어섰습니다. <strong>봇 기반 올인원 자동화면 오르카</strong>, <strong>어디서든 원격·분산 실행이면 파세오</strong>, <strong>채팅 중심 협업과 기기 간 무중단 작업 이동이면 T3 Code</strong>, <strong>가벼움이 최우선이면 허더</strong> 로 기준을 잡고 직접 써 보며 자신의 개발 리듬에 맞는 앱을 고르는 것이 가장 효율적입니다(<a href="https://youtu.be/_RYYWmEcwUw?t=457">07:37</a>).</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 14일 17시 25분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/developer-tools">Developer Tools</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-14-hermes-agent-paseo-team-lead-bot-orchestration/" rel="prev">
+        <span>AI 봇을 비서에서 팀장으로 승진시키기: Hermes Agent와 Paseo로 구축하는 멀티 에이전트 조직 오케스트레이션</span>
+      </a>
+    </li>
+     
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-15-jcode-rust-multi-agent-coding-harness/" rel="next">
+        <span>jcode 심층 분석: Rust로 만든 초경량 멀티 에이전트 코딩 하네스의 아키텍처와 스웜·Self-Dev 설계</span>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-오르카orca-개발부터-업무-자동화-봇까지-담는-올인원-환경">1. 오르카(Orca): 개발부터 업무 자동화 봇까지 담는 올인원 환경</a>
+      <ul>
+        <li><a href="#화면-분할-디자인-모드-그리고-한국어-음성-입력">화면 분할, 디자인 모드, 그리고 한국어 음성 입력</a></li>
+        <li><a href="#오르카-봇orca-bot-개발을-넘어선-ai-팀-자동화">오르카 봇(Orca Bot): 개발을 넘어선 AI 팀 자동화</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-파세오paseo-데몬-분리로-어디서든-원격분산-협업하는-에이전트-환경">2. 파세오(Paseo): 데몬 분리로 어디서든 원격·분산 협업하는 에이전트 환경</a>
+      <ul>
+        <li><a href="#데몬-분리-아키텍처-docker--mesh-그리고-paseo-hub">데몬 분리 아키텍처, Docker + Mesh, 그리고 Paseo Hub</a></li>
+        <li><a href="#실사용-시-확인된-아쉬운-점">실사용 시 확인된 아쉬운 점</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-t3-code-채팅-중심-ui-실시간-협업-그리고-커밋-전-작업-마이그레이션">3. T3 Code: 채팅 중심 UI, 실시간 협업, 그리고 커밋 전 작업 마이그레이션</a></li>
+    <li><a href="#4-한눈에-비교하기--상황별-선택-가이드--경량-대안-허더">4. 한눈에 비교하기 &amp; 상황별 선택 가이드 (+ 경량 대안 허더)</a></li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/agents/" class="badge badge-secondary">Agents</a>
+    <a href="/tags/claude-code/" class="badge badge-secondary">Claude-Code</a>
+    <a href="/tags/vibe-coding/" class="badge badge-secondary">Vibe Coding</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
