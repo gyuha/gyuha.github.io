@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'hd2d-world-builder 심층 분석: AI로 &#39;옥토패스 트래블러&#39;급 HD-2D·3D 게임 대맵을 만드는 오픈소스 스킬'" />
+  <title>hd2d-world-builder 심층 분석: AI로 &#39;옥토패스 트래블러&#39;급 HD-2D·3D 게임 대맵을 만드는 오픈소스 스킬  | 신규하 블로그</title>
+  <meta property="og:title" content="hd2d-world-builder 심층 분석: AI로 &#39;옥토패스 트래블러&#39;급 HD-2D·3D 게임 대맵을 만드는 오픈소스 스킬" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-22"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-22-hd2d-world-builder-ai-game-map-skill/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="skills" />
+  
+  <meta property="og:tags" content="agents" />
+  
+  <meta property="og:tags" content="workflow" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-22-hd2d-world-builder-ai-game-map-skill/">
+          <h1>
+            hd2d-world-builder 심층 분석: AI로 &#39;옥토패스 트래블러&#39;급 HD-2D·3D 게임 대맵을 만드는 오픈소스 스킬
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-22-hd2d-world-builder-ai-game-map-skill/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>AI 코딩 에이전트로 HD-2D나 3D 게임 마을을 만들려고 하면 대부분 <strong>건물들이 일렬로 늘어선 단조로운 직선 맵</strong> 이 나오거나, 멋져 보이는 컨셉 조감도를 그대로 3D 모델로 옮겼다가 정작 게임 카메라와 동선이 어긋나 토큰만 낭비하는 시행착오를 겪게 됩니다. X의 <code>@Re7_AI</code>(睿奇Re7) 님이 이러한 시행착오를 해결하기 위해 직접 게임 맵을 제작하며 체계화한 오픈소스 에이전트 스킬 <strong><a href="https://github.com/Return7-T/hd2d-world-builder">hd2d-world-builder</a></strong> (<code>v0.3.0</code>, MIT 라이선스)를 공개했습니다. 원문 X 아티클의 제작기 노하우와 GitHub 저장소의 실행 구조를 결합해, 한 문장에서 걸어 다닐 수 있는 HD-2D 게임 대맵을 완성하는 5단계 파이프라인을 정리했습니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 X 포스트</strong>: <a href="https://x.com/Re7_AI/status/2134966362451935377">https://x.com/Re7_AI/status/2134966362451935377</a> (작성자: <code>@Re7_AI</code>, 2026-12-21 — 추출 방식: FxTwitter API)</li>
+<li><strong>인용된 원문 X 포스트 및 아티클</strong>:
+<ul>
+<li>X 포스트: <a href="https://x.com/Re7_AI/status/2134818836167942253">https://x.com/Re7_AI/status/2134818836167942253</a></li>
+<li>X 아티클: <a href="https://x.com/i/article/2134795597962219520">https://x.com/i/article/2134795597962219520</a> (<em>&ldquo;我开源了一个HD2D、3D游戏世界制作skill 人人都能生成一个完美的游戏大地图&rdquo;</em>)</li>
+</ul>
+</li>
+<li><strong>오픈소스 GitHub 저장소</strong>: <a href="https://github.com/Return7-T/hd2d-world-builder">https://github.com/Return7-T/hd2d-world-builder</a> (추출 방식: GitHub REST API — 2026-12-22 기준 ★144 / Fork 22 / JavaScript / MIT / 최신 <code>v0.3.0</code>)</li>
+</ul>
+<hr>
+<h2 id="1-왜-ai에게-대맵을-한-번에-시키면-일자형-마을이-되는가">1. 왜 AI에게 대맵을 한 번에 시키면 &ldquo;일자형 마을&quot;이 되는가</h2>
+<p>작성자는 처음 GPT-6.3 Astra에 복잡한 마을을 요청했을 때 결과물이 지나치게 단순한 직선 구조로 나오는 것을 보고 &ldquo;모델이 게으름을 피우는가&rdquo; 의심했지만, 근본 원인은 <strong>일상 언어로 3차원 공간 구조와 동선을 정밀하게 묘사하기 어렵다는 점</strong> 에 있었습니다.</p>
+<p>더 큰 함정은 <strong>2D 조감도 이미지를 곧바로 3D 정밀 모델링으로 넘기는 것</strong> 입니다. AI가 그린 조감도에는 건물이 비스듬히 배치되는 등 실제 정면 고정 시점(정시 카메라) 게임 플레이와 어긋나는 요소가 섞이기 쉬우며, 이를 모델링 이후에 발견하면 이미 막대한 토큰과 시간을 허비한 뒤가 됩니다.</p>
+<p><code>hd2d-world-builder</code> 는 이 문제를 <strong>&ldquo;길을 먼저 찾고, 직접 걸어 본 뒤, 집을 짓는다(先找路，再盖房子)&rdquo;</strong> 는 단계적 검증 파이프라인으로 해결합니다.</p>
+<h3 id="기존-방식-컨셉-이미지--즉시-정밀-모델링">기존 방식: 컨셉 이미지 → 즉시 정밀 모델링</h3>
+<pre class="mermaid">flowchart LR
+    P1["한 줄 프롬프트"] --> Img1["조감도 생성"]
+    Img1 --> Mod1["바로 3D 정밀 모델링"]
+    Mod1 --> Fail1["동선 막힘 · 카메라 각도 불일치<br>토큰 낭비 및 재작업"]</pre><h3 id="hd2d-world-builder-방식-3안-조감도--백모blockout-시주행--정밀화">hd2d-world-builder 방식: 3안 조감도 → 백모(Blockout) 시주행 → 정밀화</h3>
+<pre class="mermaid">flowchart LR
+    P2["한 줄 프롬프트<br>(또는 스케치)"] --> Plan2["2~3개 이질적 조감도 제안<br>(직진형 vs 탐색형 동선)"]
+    Plan2 --> Block2["오프라인 Three.js 3D 백모 생성<br>실제 비율 캐릭터로 WASD 시주행"]
+    Block2 -->|"다리 위·아래 통과 검증 완료"| Mod2["Blender 정밀 모델링 + 텍스처 변주"]
+    Mod2 --> HD2D["Godot HD-2D 연출<br>2단계 광원 · 선택적 DoF · 2D 픽셀 소품"]</pre><hr>
+<h2 id="2-5단계-hd-2d-월드-빌딩-파이프라인-상세">2. 5단계 HD-2D 월드 빌딩 파이프라인 상세</h2>
+<h3 id="1단계-추상적-구상을-23개-조감도-시안으로-구체화">1단계: 추상적 구상을 2~3개 조감도 시안으로 구체화</h3>
+<p>사용자는 &ldquo;입구에서 종탑이 보이지만 다리 아래를 지나 돌아가야 하는 설산 마을&quot;처럼 한 문장으로 요청하거나 기존 사선 스케치를 던집니다. 동선 스타일이 명시되지 않으면 스킬은 딱 한 번만 되묻습니다: <strong>&ldquo;플레이어가 직관적으로 목적지에 도달하게 할 것인가, 아니면 골목을 돌아다니며 탐색하게 할 것인가?&rdquo;</strong></p>
+<p>방향이 정해지면 구조가 완전히 다른 <strong>2~3개의 도시 조감도 시안</strong> 을 제시해 획일화를 막고, 사용자가 채택한 시안을 <code>world.json</code> 과 <code>routes.json</code> 데이터로 고정합니다.</p>
+<h3 id="2단계-오프라인-threejs-백모blockout-생성-및-직접-시주행">2단계: 오프라인 Three.js 백모(Blockout) 생성 및 직접 시주행</h3>
+<p>시안을 고른 직후에는 정밀 모델 대신 단순 박스와 경사로로 <strong>3D 백모(Whitebox Blockout)</strong> 를 만들고, <strong>실제 키 비율로 계산된 캐릭터</strong> 를 넣어 브라우저나 Godot에서 직접 <code>WASD</code> 로 걸어 봅니다(<code>Space</code> 로 조감도 전환).</p>
+<ul>
+<li>다리 위로 건너가 보고, 같은 다리의 아치 밑으로도 지나가 보며 층간 스냅 오류나 막힌 동선이 없는지 눈으로 확인합니다.</li>
+<li>통행 검증이 끝난 백모 데이터는 보존해 두고, 출력된 GLB와 Godot 프로젝트를 다음 단계의 기준선으로 삼습니다.</li>
+</ul>
+<h3 id="3단계-blender-정밀-모델링과-복붙-느낌-제거-기법">3단계: Blender 정밀 모델링과 &ldquo;복붙 느낌&rdquo; 제거 기법</h3>
+<p>검증된 백모 위치에 맞춰 Blender에서 건물과 다리를 정밀 모델로 교체합니다. 이때 모든 집이 똑같아 보이지 않도록 하는 핵심 원칙이 실전 사례로 공유되었습니다.</p>
+<ul>
+<li><strong>실루엣 차별화</strong>: 같은 시장 골목의 인접한 두 건물이라도 처마가 튀어나온 길이, 발코니 하단 지지 구조를 다르게 설계합니다.</li>
+<li><strong>모듈 재사용 + 텍스처 변주</strong>: 나무 들보·문틀 같은 기본 파츠는 재사용하되, 지붕 기와의 눈 쌓임 정도나 창문 텍스처를 변주합니다. 예를 들어 2층 좌우 창문에 같은 이미지를 쓰더라도 <strong>한쪽은 밝게, 한쪽은 어둡게 톤을 바꾸고 가운데 창문만 스테인드글라스로 교체</strong>(창 너머 책장과 스탠드가 보이도록 구성)하면 복붙 느낌이 사라지고 입체적인 생활감이 살아납니다.</li>
+</ul>
+<h3 id="4단계-옥토패스-트래블러식-hd-2d-비주얼-3대-공식">4단계: 《옥토패스 트래블러》식 HD-2D 비주얼 3대 공식</h3>
+<p>작성자는 《옥토패스 트래블러(Octopath Traveler)》 개발자 인터뷰를 참고해, 단순 3D 맵을 진짜 HD-2D 감성으로 바꾸는 3가지 기법을 파이프라인에 녹였습니다.</p>
+<ol>
+<li><strong>2단계 난색·한색 광원 설계</strong>: 창문 자체를 발광(Emissive)시키는 데서 멈추지 않고, <strong>창문 바깥쪽에 따뜻한 노란색 보조 광원(Point Light)을 하나 더 배치</strong> 해 문틀·계단·발밑의 눈을 따뜻하게 물들입니다. 반면 가게에서 조금 떨어진 눈밭은 차가운 블루 톤을 유지해 냉·난색 대비를 극대화하며, 캐릭터가 화로 옆을 지날 때도 얼굴과 옷에 자연스럽게 온기가 번졌다가 멀어지면 원래 색으로 돌아오게 합니다.</li>
+<li><strong>캐릭터는 선명하게 유지하는 선택적 피사계 심도(DoF)</strong>: 전경의 지붕 기와와 원경, 그리고 카메라에 가까이 스치는 눈송이 입자는 부드럽게 블러 처리하되 <strong>주인공 캐릭터는 흐려지지 않게</strong> 초점을 고정합니다(조감도 전환 시에는 DoF 자동 해제).</li>
+<li><strong>3D 구조물과 2D 픽셀 빌보드 소품의 명확한 분업</strong>:
+<ul>
+<li><strong>3D로 제작</strong>: 집, 다리, 계단처럼 플레이어가 뒤로 돌아가거나, 위를 걷거나, 아래로 통과해야 하는 입체 구조물</li>
+<li><strong>2D 픽셀 스프라이트로 제작</strong>: 길가의 나무, 장작더미, 나무통, 벤치 같은 장식 소품. 작성자는 게임 내 설원 스크린샷을 이미지 생성 모델(Nano Banana 3 등)에 레퍼런스로 넣어 <strong>눈과 그림자의 색온도가 일치하는 픽셀 소품</strong> 을 뽑은 뒤, 배경을 투명하게 따서 바닥에 작은 그림자를 깔고 항상 카메라를 바라보는 빌보드(Billboard) 형태로 배치했습니다.</li>
+</ul>
+</li>
+</ol>
+<h3 id="5단계-부자연스러운-직각90도-다듬기와-최종-실기-검수">5단계: 부자연스러운 직각(90도) 다듬기와 최종 실기 검수</h3>
+<p>전체 배치가 끝나면 너무 각지고 인위적인 지형·경계 스크린샷을 GPT-6.3 Astra에 넘겨 자연스럽게 완화하고, 정식 게임 카메라로 되돌려 벽면 스침, 문 통과, 계단 오르내리기, 되돌아가는 동선까지 최종 점검합니다.</p>
+<pre class="mermaid">flowchart TD
+    Scene["3D 정밀 마을 + 캐릭터"] --> Light["1. 2단계 광원<br>발광 창문 + 외부 난색 보조등 (냉·난색 대비)"]
+    Scene --> DoF["2. 선택적 DoF<br>지붕·원경·근접 눈송이 블러 / 캐릭터 선명"]
+    Scene --> Split{"3. 3D vs 2D 분업"}
+    Split -->|"통과·우회 구조물<br>(건물·다리·계단)"| M3D["3D 메시 유지"]
+    Split -->|"장식 소품<br>(나무·장작·벤치)"| M2D["2D 픽셀 빌보드<br>(색온도 매칭 + 바닥 그림자)"]
+    Light --> Godot["Godot 4.8 Forward+ 실기 검수<br>(1~7번 라이팅 프리셋 · F키 DoF 토글)"]
+    DoF --> Godot
+    M3D --> Godot
+    M2D --> Godot</pre><hr>
+<h2 id="3-설치-빠른-실행데모-및-현재-한계점">3. 설치, 빠른 실행(데모) 및 현재 한계점</h2>
+<h3 id="에이전트-스킬-설치">에이전트 스킬 설치</h3>
+<p><code>hd2d-world-builder</code> 는 <strong>Codex, Claude Code, Antigravity</strong> 등 표준 <code>SKILL.md</code> 를 읽는 에이전트 도구와 호환됩니다. 릴리스 패키지(<code>hd2d-world-builder.zip</code>)를 받거나 저장소의 <code>skills/hd2d-world-builder</code> 폴더를 프로젝트의 스킬 디렉터리에 복사하면 바로 사용할 수 있습니다. 특정 이미지 생성 벤더에 종속되지 않아 원하는 이미지 API를 연결하거나 프롬프트로 직접 생성한 이미지를 불러와도 됩니다.</p>
+<h3 id="nodejs-18로-예제-백모-맵-바로-띄워-보기">Node.js 18+로 예제 백모 맵 바로 띄워 보기</h3>
+<p>저장소에 오프라인 Three.js 컴포넌트와 2종의 예제 맵(<code>terraces</code> 풍령항, <code>grove</code> 숲속 역참)이 포함되어 있어, 아래 명령으로 브라우저에서 걸어 다닐 수 있는 3D 백모와 Godot 프로젝트를 즉시 생성할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>node scripts/check-world.mjs examples/terraces/world.json
+</span></span><span style="display:flex;"><span>node scripts/blockout.mjs examples/terraces/world.json ../demo-port
+</span></span><span style="display:flex;"><span>node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+</span></span></code></pre></div><p>생성된 폴더의 <code>index.html</code> 을 열면 브라우저에서 바로 <code>WASD</code> 로 시주행할 수 있으며, <code>project.godot</code> 을 <strong>Godot 4.8 Forward+</strong> 에서 실행하면 숫자 키 <strong><code>1</code>~<code>7</code></strong> 로 7종의 내장 라이팅 프리셋(중성 일광, 설모, 숲속, 해안, 흐림, 등불 밤, 동굴)을, <strong><code>F</code></strong> 키로 피사계 심도(DoF)를 실시간 전환하며 비교할 수 있습니다.</p>
+<h3 id="현-단계v030의-명시된-한계">현 단계(v0.3.0)의 명시된 한계</h3>
+<p>작성자는 오픈소스 공개와 함께 현재의 제약 사항도 투명하게 밝혔습니다.</p>
+<ul>
+<li><strong>엔진 검증 범위</strong>: 전체 인게임 실기 실행까지 완전 검증된 대상은 <strong>Godot 데스크톱</strong> 이며, 웹 Three.js는 백모 시주행 용도로 최적화되어 있습니다.</li>
+<li><strong>실외 대맵 중심</strong>: 현재는 야외 마을·대맵 제작에 집중되어 있으며, 건물 내부(실내 씬) 제작 워크플로는 추후 과제입니다.</li>
+<li><strong>소품 충돌체 미구현</strong>: 장식용 나무나 소형 오브젝트에는 개별 콜라이더가 아직 붙어 있지 않아 아주 가까이 붙어 걸으면 통과할 수 있습니다.</li>
+</ul>
+<hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>선(先) 시주행 · 후(後) 정밀화</strong>: AI에게 3D 맵을 한 번에 만들게 하지 않고, <strong>2~3개 조감도 비교 → 오프라인 Three.js 백모 시주행(<code>world.json</code>) → Blender 정밀화</strong> 순서를 강제해 일자형 맵과 동선 오류로 인한 토큰 낭비를 차단합니다.</li>
+<li><strong>HD-2D 3대 핵심 공식</strong>: 발광 창문 + 외부 난색 보조등의 <strong>2단계 광원</strong>, 캐릭터를 선명하게 유지하는 <strong>선택적 DoF</strong>, 그리고 통행 구조물은 3D·장식 소품은 색온도를 맞춘 <strong>2D 픽셀 빌보드</strong> 로 나누는 분업 원칙이 HD-2D 특유의 질감을 만듭니다.</li>
+<li><strong>오픈소스 실용성</strong>: MIT 라이선스(<code>v0.3.0</code>)로 Codex·Claude Code·Antigravity에 바로 붙일 수 있으며, 오프라인 Three.js 백모 생성기와 Godot 4.8용 7종 라이팅 프리셋이 기본 포함됩니다.</li>
+</ul>
+<h2 id="결론">결론</h2>
+<p><code>hd2d-world-builder</code> 의 가장 큰 가치는 화려한 일회성 데모가 아니라, <strong>게임 레벨 디자이너의 검증 순서(동선 설계 → 화이트박스 테스트 → 모듈 변주 → 라이팅·카메라 연출)를 AI 에이전트가 따를 수 있는 스킬과 데이터(<code>world.json</code>, <code>routes.json</code>)로 구조화했다는 점</strong> 에 있습니다. 인디 게임이나 프로토타입에서 AI로 HD-2D 월드를 구축해 보고 싶다면, 먼저 예제 맵(<code>terraces</code>)의 백모 시주행과 Godot 7종 라이팅 테스트부터 가볍게 실행해 보시길 권합니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 22일 06시 55분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-21-vibe-coding-12-safety-security-qa-terms/" rel="prev">
+        <span>바이브코딩 실전 안전 가이드: QA·보안 관점에서 반드시 알아야 할 핵심 용어 12가지</span>
+      </a>
+    </li>
+     
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-왜-ai에게-대맵을-한-번에-시키면-일자형-마을이-되는가">1. 왜 AI에게 대맵을 한 번에 시키면 &ldquo;일자형 마을&quot;이 되는가</a>
+      <ul>
+        <li><a href="#기존-방식-컨셉-이미지--즉시-정밀-모델링">기존 방식: 컨셉 이미지 → 즉시 정밀 모델링</a></li>
+        <li><a href="#hd2d-world-builder-방식-3안-조감도--백모blockout-시주행--정밀화">hd2d-world-builder 방식: 3안 조감도 → 백모(Blockout) 시주행 → 정밀화</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-5단계-hd-2d-월드-빌딩-파이프라인-상세">2. 5단계 HD-2D 월드 빌딩 파이프라인 상세</a>
+      <ul>
+        <li><a href="#1단계-추상적-구상을-23개-조감도-시안으로-구체화">1단계: 추상적 구상을 2~3개 조감도 시안으로 구체화</a></li>
+        <li><a href="#2단계-오프라인-threejs-백모blockout-생성-및-직접-시주행">2단계: 오프라인 Three.js 백모(Blockout) 생성 및 직접 시주행</a></li>
+        <li><a href="#3단계-blender-정밀-모델링과-복붙-느낌-제거-기법">3단계: Blender 정밀 모델링과 &ldquo;복붙 느낌&rdquo; 제거 기법</a></li>
+        <li><a href="#4단계-옥토패스-트래블러식-hd-2d-비주얼-3대-공식">4단계: 《옥토패스 트래블러》식 HD-2D 비주얼 3대 공식</a></li>
+        <li><a href="#5단계-부자연스러운-직각90도-다듬기와-최종-실기-검수">5단계: 부자연스러운 직각(90도) 다듬기와 최종 실기 검수</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-설치-빠른-실행데모-및-현재-한계점">3. 설치, 빠른 실행(데모) 및 현재 한계점</a>
+      <ul>
+        <li><a href="#에이전트-스킬-설치">에이전트 스킬 설치</a></li>
+        <li><a href="#nodejs-18로-예제-백모-맵-바로-띄워-보기">Node.js 18+로 예제 백모 맵 바로 띄워 보기</a></li>
+        <li><a href="#현-단계v030의-명시된-한계">현 단계(v0.3.0)의 명시된 한계</a></li>
+      </ul>
+    </li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/skills/" class="badge badge-secondary">Skills</a>
+    <a href="/tags/agents/" class="badge badge-secondary">Agents</a>
+    <a href="/tags/workflow/" class="badge badge-secondary">Workflow</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
