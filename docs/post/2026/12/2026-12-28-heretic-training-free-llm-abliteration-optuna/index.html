@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'Heretic 심층 분석: 재학습 없이 Optuna·ARA로 로컬 LLM의 거절·아부·슬롭을 제어하는 오픈소스'" />
+  <title>Heretic 심층 분석: 재학습 없이 Optuna·ARA로 로컬 LLM의 거절·아부·슬롭을 제어하는 오픈소스  | 신규하 블로그</title>
+  <meta property="og:title" content="Heretic 심층 분석: 재학습 없이 Optuna·ARA로 로컬 LLM의 거절·아부·슬롭을 제어하는 오픈소스" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-28"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-28-heretic-training-free-llm-abliteration-optuna/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="llm" />
+  
+  <meta property="og:tags" content="ai" />
+  
+  <meta property="og:tags" content="python" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://go-stop.gyuha.com/">우리동네 맞고</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-28-heretic-training-free-llm-abliteration-optuna/">
+          <h1>
+            Heretic 심층 분석: 재학습 없이 Optuna·ARA로 로컬 LLM의 거절·아부·슬롭을 제어하는 오픈소스
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-28-heretic-training-free-llm-abliteration-optuna/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>로컬 LLM을 사용하다 보면 무해한 질문에도 과도하게 답변을 거절하거나, 사용자 말에 무조건 맞장구치는 아부(sycophancy)와 뻔한 AI 상투어(slop) 때문에 답답함을 겪는 경우가 많습니다. 그동안 이런 모델 성향을 바꾸려면 막대한 GPU 자원으로 재학습(파인튜닝)을 돌리거나, 복잡한 수동 Abliteration 스크립트를 직접 튜닝해야 했습니다. 유튜브 채널 <strong>성공지식백과</strong> 가 소개한 오픈소스 <strong>Heretic</strong>(<code>p-e-w/heretic</code>, 2026년 12월 기준 GitHub 스타 <strong>50,107개</strong>)은 명령어 한 줄과 일반 PC 한 대로 별도 학습 없이 모델 내부 방향을 자동 최적화해 주는 도구입니다. 영상의 핵심 내용과 공식 GitHub 저장소의 기술 문서를 교차 검증해 정리했습니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 YouTube Shorts</strong>: <a href="https://youtube.com/shorts/-AmSXN2nibk?si=ERLEfttH5kzE7Xh2">https://youtube.com/shorts/-AmSXN2nibk?si=ERLEfttH5kzE7Xh2</a> (채널: <code>성공지식백과</code>, 제목: <em>&ldquo;명령어 한 줄로 AI 완전탈옥시키는 미친 오픈소스.. ㄷㄷ&rdquo;</em>, 45초, 2026-12-08 — 추출 방식: <code>youtube_transcript_api</code> 자동 한국어 자막 + YouTube oEmbed/메타데이터)</li>
+<li><strong>영상 설명란 연결 풀영상</strong>: <a href="https://youtu.be/AqdUs3JGC3U">https://youtu.be/AqdUs3JGC3U</a></li>
+<li><strong>공식 GitHub 저장소</strong>: <a href="https://github.com/p-e-w/heretic">https://github.com/p-e-w/heretic</a> (추출 방식: GitHub REST API — 2026-12-28 기준 ★50,107 / Fork 11,453 / Python / AGPL-3.0 / 2026-11-28 아카이브)</li>
+<li><strong>저장소 아카이브 공지 (Issue #601)</strong>: <a href="https://github.com/p-e-w/heretic/issues/601">https://github.com/p-e-w/heretic/issues/601</a> (<em>&ldquo;Farewell&rdquo;</em>, Philipp Emanuel Weidmann, 2026-11-28)</li>
+</ul>
+<hr>
+<h2 id="1-heretic이란-무엇인가-파인튜닝-없이-로컬-llm-성향을-수술하는-도구">1. Heretic이란 무엇인가: 파인튜닝 없이 로컬 LLM 성향을 수술하는 도구</h2>
+<p>영상은 Heretic을 &ldquo;<strong>AI가 거절하는 기능을 통째로 지워 주는 무료 오픈소스</strong>&rdquo; 로 소개하며(<a href="https://youtu.be/-AmSXN2nibk?t=0">0s</a>), 별도의 모델 학습 과정 없이 개인 PC 한 대만으로 실행할 수 있다는 점을 핵심 장점으로 꼽습니다(<a href="https://youtu.be/-AmSXN2nibk?t=11">11s</a>).</p>
+<p>공식 README에 따르면 Heretic의 정확한 정체성은 <strong>Training-free language model modification(재학습 없는 언어 모델 수정 도구)</strong> 입니다. 대규모 데이터셋으로 가중치를 다시 학습하는 대신, 대조되는 예시 프롬프트 쌍(contrasting example prompts)과 스코어러(scorer)를 활용해 모델 내부 활성화 공간에서 특정 행동 방향을 수학적으로 추출·조정합니다.</p>
+<p>특히 단일 Dense 모델뿐 아니라 <strong>다수의 멀티모달 모델, 여러 MoE(Mixture of Experts) 아키텍처, 최신 하이브리드 모델</strong> 까지 폭넓게 지원하며, <code>bitsandbytes</code> 기반 온더플라이 4-bit 양자화(<code>quantization = &quot;bnb_4bit&quot;</code>)를 켜면 일반 양자화 모델을 추론할 때와 비슷한 수준의 VRAM만으로도 모델을 수정할 수 있습니다.</p>
+<h3 id="기존-방식-재학습-또는-수동-단일-설정-abliteration">기존 방식: 재학습 또는 수동 단일 설정 Abliteration</h3>
+<pre class="mermaid">flowchart TD
+    O1["모델 성향 수정 필요<br>(과도한 거절 · 아부 · 상투어)"] --> O2["대규모 파인튜닝(고비용 GPU) 또는<br>고정 파라미터 수동 Abliteration"]
+    O2 --> O3["거절은 줄었지만 지능 저하(모델 손상) 발생<br>또는 적정 강도 탐색에 수작업 반복"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef warnTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef failTone fill:#ffc8c4,stroke:#c96b65,color:#333
+
+    class O1 inTone
+    class O2 warnTone
+    class O3 failTone</pre><h3 id="heretic-방식-플러그인-모디파이어--optuna-다목적-자동-최적화">Heretic 방식: 플러그인 모디파이어 + Optuna 다목적 자동 최적화</h3>
+<pre class="mermaid">flowchart TD
+    H1["명령어 한 줄 실행<br>heretic <모델명> (로컬 PC · 재학습 없음)"] --> H2["Optuna TPE 최적화<br>설정 조합을 약 100회 자동 탐색"]
+    H2 --> H3["목표 지표(거절률 등) ↓ +<br>KL Divergence(원본 지능 손상) ↓ 동시 최소화"]
+    H3 --> H4["파레토 결과표에서 원하는 균형점 1개 선택<br>저장 · 채팅 테스트 · 벤치마크 · HF 업로드"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef procTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef optTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class H1 inTone
+    class H2 procTone
+    class H3 optTone
+    class H4 okTone</pre><hr>
+<h2 id="2-내부-동작-원리-araabliteration-모디파이어와-optuna-tpe-다목적-최적화">2. 내부 동작 원리: ARA·Abliteration 모디파이어와 Optuna TPE 다목적 최적화</h2>
+<p>영상에서는 Heretic이 &ldquo;<strong>설정을 100번 바꿔 가면서 모델 안에서 거절하는 방향을 지워 주고, 거절은 줄이면서 원래 똑똑함은 남기는 지점을 알아서 찾아 준다</strong>&rdquo; 고 설명합니다(<a href="https://youtu.be/-AmSXN2nibk?t=14">14s</a>). 그리고 실제 사례로 <strong>Gemma 모델에서 100개 중 97개를 거절하던 것이 3개로 줄었으면서도, 모델을 건드린 정도는 다른 방법의 1/3 수준에 불과했다</strong> 고 전합니다(<a href="https://youtu.be/-AmSXN2nibk?t=26">26s</a>).</p>
+<p>공식 저장소 문서를 통해 이 메커니즘을 기술적으로 분해해 보면 두 가지 축이 결합되어 있습니다.</p>
+<h3 id="1-플러그인형-모디파이어-modifier-2종">1) 플러그인형 모디파이어 (Modifier) 2종</h3>
+<ul>
+<li><strong>Arbitrary-Rank Ablation (ARA, 기본값)</strong>: Heretic을 위해 전용 개발된 기법(<code>src/heretic/modifiers/ara.py</code>)으로, 단일 방향(rank-1) 제거에 국한되지 않고 임의 랭크(arbitrary-rank) 공간에서 보다 정밀하게 행동 방향을 억제합니다.</li>
+<li><strong>Directional Ablation (&ldquo;Abliteration&rdquo;)</strong>: Arditi et al.(2024)에서 정립된 고전적 거절 방향 제거 기법(<code>src/heretic/modifiers/abliteration.py</code>)입니다. Heretic은 레이어별 유연한 가중치 커널과 함께 <strong>Projected Abliteration</strong> 및 <strong>Norm Preservation(MPOA)</strong> 를 지원해 가중치 노름 붕괴를 억제합니다.</li>
+</ul>
+<h3 id="2-optuna-tpe-기반-다목적-스코어-최적화-scorer-plugins">2) Optuna TPE 기반 다목적 스코어 최적화 (Scorer Plugins)</h3>
+<p>Heretic은 <a href="https://optuna.org/">Optuna</a>의 TPE(Tree-structured Parzen Estimator) 옵티마이저로 모디파이어 파라미터를 반복 탐색하면서 복수의 스코어러를 동시에 최적화합니다.</p>
+<ul>
+<li><strong>기본 스코어러 1 — 거절률 (<code>keyword_rate.py</code>)</strong>: 목표 행동(예: 거절 표현)의 발생 빈도를 최소화합니다.</li>
+<li><strong>기본 스코어러 2 — KL 발산 (<code>kl_divergence.py</code>)</strong>: 원본 모델의 토큰 확률 분포와 수정된 모델의 확률 분포 간 차이(KL Divergence)를 최소화해, <strong>원래의 추론·지식 능력 손상을 최소화</strong> 합니다.</li>
+<li><strong>확장성</strong>: <code>Scorer</code> 추상 클래스를 상속해 사용자 정의 플러그인을 작성하고 <code>path/to/plugin.py:MyScorerClass</code> 형태로 지정하면 패키지 코드를 건드리지 않고도 원하는 행동 지표를 최적화할 수 있습니다.</li>
+</ul>
+<p>실제 커뮤니티의 독립 벤치마크(<code>Qwen2.5-7B</code> 3자 비교, <code>Gemma 4 E4B</code> 23종 Abliteration 비교)에서도 Heretic은 MMLU·GSM8K 등 표준 지표 보존 측면에서 <em>&ldquo;가장 외과적이고 효과적(most surgical and most effective)&rdquo;</em>, <em>&ldquo;종합 1위(Best overall)&rdquo;</em> 로 평가받았습니다.</p>
+<pre class="mermaid">flowchart TD
+    Start["원본 로컬 LLM + 대조 프롬프트 쌍"] --> Mod["모디파이어 적용<br>(기본: ARA / 선택: Directional Ablation + MPOA)"]
+    Mod --> S1["스코어러 1: 거절률 / 목표 행동 측정<br>(keyword_rate.py 등)"]
+    Mod --> S2["스코어러 2: 원본 대비 KL Divergence 측정<br>(kl_divergence.py)"]
+    S1 --> Opt["Optuna TPE 다목적 옵티마이저<br>(약 100회 트라이얼 반복 탐색)"]
+    S2 --> Opt
+    Opt -->|"다음 파라미터 조합 제안"| Mod
+    Opt -->|"탐색 완료"| Table["최종 파레토 결과표 출력<br>(사용자가 거절률 vs 지능 보존 균형점 선택)"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef modTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef evalTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class Start inTone
+    class Mod,Opt modTone
+    class S1,S2 evalTone
+    class Table okTone</pre><hr>
+<h2 id="3-설치-실행-그리고-6가지-프리셋-설정-파일-활용법">3. 설치, 실행, 그리고 6가지 프리셋 설정 파일 활용법</h2>
+<p>영상 설명란과 공식 README에 안내된 실행 절차는 매우 단순합니다(<a href="https://youtu.be/-AmSXN2nibk?t=6">6s</a>). Python 3.10 이상과 하드웨어에 맞는 PyTorch 2.6 이상 환경만 준비되면 두 줄로 시작할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#57606a"># 1. Heretic 설치 (Python 3.10+, PyTorch 2.6+)</span>
+</span></span><span style="display:flex;"><span>pip install -U heretic-llm
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># 2. 원하는 Hugging Face 모델 지정 실행 (기본 동작: 거절 완화)</span>
+</span></span><span style="display:flex;"><span>heretic Qwen/Qwen3-4B-Instruct-2507
+</span></span></code></pre></div><p>실행이 시작되면 Heretic은 먼저 시스템 하드웨어를 벤치마크해 <strong>최적 배치 크기(batch size)</strong> 를 자동 결정합니다. 공식 README 기준 <strong>RTX 3090에서 <code>Qwen3-4B-Instruct-2507</code> 기본 처리에 약 30~40분</strong> 이 소요됩니다. 작업이 끝나면 결과표에서 원하는 후보를 고른 뒤 <strong>로컬 저장, Hugging Face 업로드, 즉시 채팅 테스트, 표준 벤치마크 실행</strong> 을 조합해 진행할 수 있습니다(<a href="https://youtu.be/-AmSXN2nibk?t=22">22s</a>).</p>
+<h3 id="거절-제거를-넘어선-6가지-공식-프리셋-설정-파일">거절 제거를 넘어선 6가지 공식 프리셋 설정 파일</h3>
+<p>영상에서 언급한 4종(<a href="https://youtu.be/-AmSXN2nibk?t=35">35s</a>)을 포함해 공식 저장소에는 목적별 <code>.toml</code> 설정 파일이 총 6종 제공됩니다. 작업 디렉터리의 <code>config.toml</code> 로 두거나 <code>HERETIC_CONFIG_FILE</code> 환경 변수로 지정해 사용합니다.</p>
+<table>
+  <thead>
+      <tr>
+          <th>설정 파일</th>
+          <th>적용 목적</th>
+          <th>활용 시나리오</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>config.default.toml</code></td>
+          <td>과도한 거절 억제 / 검열 완화 (기본값)</td>
+          <td>무해한 기술·창작·보안 연구 질문에 과민 거절하는 모델 개선</td>
+      </tr>
+      <tr>
+          <td><code>config.nosyco.toml</code></td>
+          <td>아부·맞장구 줄이기 (Sycophancy 감소)</td>
+          <td>사용자 의견에 무조건 동조하지 않는 객관적 피드백 모델 구성</td>
+      </tr>
+      <tr>
+          <td><code>config.noslop.toml</code></td>
+          <td>뻔한 AI 상투어 줄이기 (Slop 억제)</td>
+          <td>글쓰기·번역에서 특유의 기계적 표현과 클리셰 제거</td>
+      </tr>
+      <tr>
+          <td><code>config.nohumor.toml</code></td>
+          <td>불필요한 농담 제거</td>
+          <td>건조하고 사무적인 비즈니스·기술 문서 응답 유지</td>
+      </tr>
+      <tr>
+          <td><code>config.terse.toml</code></td>
+          <td>응답 길이 축소</td>
+          <td>장황한 서론·결론 없이 핵심만 짧게 답하는 CLI/에이전트용 모델</td>
+      </tr>
+      <tr>
+          <td><code>config.emotions.toml</code></td>
+          <td>감정 정렬 조정 (공식 README 추가)</td>
+          <td>특정 어조나 감정적 반응 강도 조절</td>
+      </tr>
+  </tbody>
+</table>
+
+  <blockquote>
+    <p><strong>버전 호환 주의</strong>: 공식 문서에 따르면 <strong>Heretic 1.x용으로 작성된 설정 파일은 Heretic 2.x와 호환되지 않으므로</strong> 기존 설정을 옮길 때는 <code>docs/migration_v1_to_v2.md</code> 를 참고해 마이그레이션해야 합니다.</p>
+
+  </blockquote>
+
+<hr>
+<h2 id="4-재현성-매니페스트heretic-grimoire와-2026년-11월-저장소-아카이브-현황">4. 재현성 매니페스트(Heretic Grimoire)와 2026년 11월 저장소 아카이브 현황</h2>
+<h3 id="1-9kb-매니페스트로-몇-분-만에-재현-heretic-grimoire">1) 9KB 매니페스트로 몇 분 만에 재현: Heretic Grimoire</h3>
+<p>수십 분~수 시간 걸려 최적화한 모델을 거대한 가중치 파일로 매번 배포하지 않아도, Heretic은 모델 생성에 쓰인 환경과 파라미터를 담은 <strong>약 9KB 크기의 <code>reproduce.json</code> 매니페스트</strong> 를 함께 내보낼 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#57606a"># 매니페스트만으로 원본과 동일한 모델 재현 및 가중치 해시 검증 (수 분 소요)</span>
+</span></span><span style="display:flex;"><span>heretic --reproduce path/to/reproduce.json
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># Hugging Face의 공개 Heretic 매니페스트 전체를 로컬에 추가 전용(append-only) 백업</span>
+</span></span><span style="display:flex;"><span>heretic --collect-reproducibles path/to/target/folder/
+</span></span></code></pre></div><p>이렇게 수집된 분산 매니페스트 라이브러리를 <strong>Heretic Grimoire</strong> 라고 부르며, 원본 모델이 Hugging Face에서 내려가더라도 로컬 백업된 매니페스트와 베이스 모델만 있으면 재현할 수 있도록 설계되었습니다.</p>
+<h3 id="2-2026년-11월-28일-github-저장소-아카이브-안내">2) 2026년 11월 28일 GitHub 저장소 아카이브 안내</h3>
+<p>영상(2026-12-08)에서는 언급되지 않았지만, 공식 GitHub 저장소를 확인해 보면 중요한 최신 변경 사항이 있습니다. 원작자 Philipp Emanuel Weidmann은 <strong>2026년 11월 28일 Issue #601(<em>&ldquo;Farewell&rdquo;</em>)</strong> 을 통해 개인적인 여정 종료를 알리며, 저장소를 현재의 높은 품질 상태로 보존하고 이슈·PR 스팸을 방지하기 위해 <strong><code>p-e-w/heretic</code> 저장소를 읽기 전용 아카이브(Archived)</strong> 로 전환했습니다.</p>
+<ul>
+<li><strong>현재 상태</strong>: 패키지(<code>heretic-llm</code>) 설치, 아카이브된 GitHub 및 Codeberg 미러(<code>codeberg.org/p-e-w/heretic</code>) 코드 열람, AGPL-3.0 라이선스 기반 포크·사용은 모두 가능합니다.</li>
+<li><strong>향후 유지보수</strong>: 원작자가 특정 후계자를 지명하지 않았으므로, 향후 새 모델 아키텍처 대응이나 버그 수정은 Discord·Matrix 커뮤니티 주도의 포크 동향을 함께 확인해야 합니다.</li>
+<li><strong>안전·윤리적 유의사항</strong>: 거절 완화(Abliteration)는 오탐 거절 해소, 아부·상투어 제거, AI 안전성·정렬 연구에 유용하지만, 안전 가드레일이 약화된 모델을 외부 서비스에 그대로 노출하면 유해 출력 리스크가 커지므로 로컬 연구·검증 목적과 적절한 출력 필터링 경계 안에서 활용해야 합니다.</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    Dev["최초 실행자<br>(RTX 3090에서 30~40분 최적화)"] --> Man["reproduce.json 생성<br>(약 9KB · 환경 · 파라미터 · 해시 기록)"]
+    Man --> Grim["Heretic Grimoire<br>(HF 공개 라이브러리 + 로컬 append-only 백업)"]
+    Grim --> Rep["다른 사용자: heretic --reproduce<br>(재탐색 없이 수 분 내 동일 모델 재현 · 해시 검증)"]
+
+    classDef devTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef manTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef outTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class Dev devTone
+    class Man,Grim manTone
+    class Rep outTone</pre><hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>재학습 없는 로컬 LLM 성향 수정</strong>: Heretic은 <code>pip install -U heretic-llm</code> 과 <code>heretic &lt;모델명&gt;</code> 명령만으로 개인 PC에서 Dense·멀티모달·MoE 모델의 거절·아부·상투어 성향을 조정합니다.</li>
+<li><strong>ARA + Optuna TPE 다목적 최적화</strong>: 약 100회 트라이얼 동안 거절률(또는 목표 스코어)과 원본 대비 KL Divergence를 동시에 최소화해, Gemma 사례 기준 거절을 97/100 → 3/100으로 줄이면서도 모델 변형을 기존 방식의 1/3 수준으로 억제했습니다.</li>
+<li><strong>6종 프리셋과 확장형 플러그인</strong>: <code>config.default.toml</code>, <code>config.nosyco.toml</code>, <code>config.noslop.toml</code>, <code>config.nohumor.toml</code>, <code>config.terse.toml</code>, <code>config.emotions.toml</code> 프리셋과 사용자 정의 <code>Scorer</code> 플러그인, <code>bnb_4bit</code> 저VRAM 옵션을 지원합니다.</li>
+<li><strong>9KB 재현성(Heretic Grimoire)과 아카이브 현황</strong>: <code>reproduce.json</code> 으로 수 분 만에 모델을 재현할 수 있으며, 원작 저장소는 2026년 11월 28일 읽기 전용 아카이브로 전환되었으므로 향후 최신 모델 지원 시 커뮤니티 포크 동향을 확인하는 것이 좋습니다.</li>
+</ul>
+<hr>
+<h2 id="결론">결론</h2>
+<p>Heretic이 5만 개가 넘는 GitHub 스타를 모은 이유는 단순히 &ldquo;거절을 없앤다&rdquo; 는 자극적인 키워드 때문만이 아닙니다. <strong>파인튜닝 없이도 <code>ARA + Optuna 다목적 최적화</code> 로 원본 지능(KL Divergence)을 최대한 보존하면서, 아부·상투어·응답 길이 같은 실무적인 모델 버릇까지 정밀하게 다듬을 수 있는 도구</strong> 를 일반 PC 환경으로 내려놓았기 때문입니다. 로컬 LLM의 과민 거절이나 장황한 AI 말투를 개선하고 싶다면, 우선 <code>config.nosyco.toml</code> 이나 <code>config.noslop.toml</code> 같은 프리셋부터 작은 모델(<code>4B~7B</code>)에 시험해 보며 파레토 결과표의 트레이드오프를 직접 확인해 보시기 바랍니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 28일 08시 00분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-26-woori-dongne-matgo-free-online-game/" rel="prev">
+        <span>우리동네 맞고 — 광고 없는 무료 온라인 맞고(고스톱) 웹 게임 공개</span>
+      </a>
+    </li>
+     
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-heretic이란-무엇인가-파인튜닝-없이-로컬-llm-성향을-수술하는-도구">1. Heretic이란 무엇인가: 파인튜닝 없이 로컬 LLM 성향을 수술하는 도구</a>
+      <ul>
+        <li><a href="#기존-방식-재학습-또는-수동-단일-설정-abliteration">기존 방식: 재학습 또는 수동 단일 설정 Abliteration</a></li>
+        <li><a href="#heretic-방식-플러그인-모디파이어--optuna-다목적-자동-최적화">Heretic 방식: 플러그인 모디파이어 + Optuna 다목적 자동 최적화</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-내부-동작-원리-araabliteration-모디파이어와-optuna-tpe-다목적-최적화">2. 내부 동작 원리: ARA·Abliteration 모디파이어와 Optuna TPE 다목적 최적화</a>
+      <ul>
+        <li><a href="#1-플러그인형-모디파이어-modifier-2종">1) 플러그인형 모디파이어 (Modifier) 2종</a></li>
+        <li><a href="#2-optuna-tpe-기반-다목적-스코어-최적화-scorer-plugins">2) Optuna TPE 기반 다목적 스코어 최적화 (Scorer Plugins)</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-설치-실행-그리고-6가지-프리셋-설정-파일-활용법">3. 설치, 실행, 그리고 6가지 프리셋 설정 파일 활용법</a>
+      <ul>
+        <li><a href="#거절-제거를-넘어선-6가지-공식-프리셋-설정-파일">거절 제거를 넘어선 6가지 공식 프리셋 설정 파일</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-재현성-매니페스트heretic-grimoire와-2026년-11월-저장소-아카이브-현황">4. 재현성 매니페스트(Heretic Grimoire)와 2026년 11월 저장소 아카이브 현황</a>
+      <ul>
+        <li><a href="#1-9kb-매니페스트로-몇-분-만에-재현-heretic-grimoire">1) 9KB 매니페스트로 몇 분 만에 재현: Heretic Grimoire</a></li>
+        <li><a href="#2-2026년-11월-28일-github-저장소-아카이브-안내">2) 2026년 11월 28일 GitHub 저장소 아카이브 안내</a></li>
+      </ul>
+    </li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/llm/" class="badge badge-secondary">LLM</a>
+    <a href="/tags/ai/" class="badge badge-secondary">Ai</a>
+    <a href="/tags/python/" class="badge badge-secondary">Python</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
