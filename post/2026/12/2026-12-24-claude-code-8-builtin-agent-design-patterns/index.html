@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'Claude Code에 자체 내장된 에이전트 디자인 패턴 8가지: ReAct, /goal, Code Mode, 워크플로(COS)까지'" />
+  <title>Claude Code에 자체 내장된 에이전트 디자인 패턴 8가지: ReAct, /goal, Code Mode, 워크플로(COS)까지  | 신규하 블로그</title>
+  <meta property="og:title" content="Claude Code에 자체 내장된 에이전트 디자인 패턴 8가지: ReAct, /goal, Code Mode, 워크플로(COS)까지" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-24"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-24-claude-code-8-builtin-agent-design-patterns/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="claude-code" />
+  
+  <meta property="og:tags" content="agents" />
+  
+  <meta property="og:tags" content="workflow" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://go-stop.gyuha.com/">우리동네 맞고</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-24-claude-code-8-builtin-agent-design-patterns/">
+          <h1>
+            Claude Code에 자체 내장된 에이전트 디자인 패턴 8가지: ReAct, /goal, Code Mode, 워크플로(COS)까지
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-24-claude-code-8-builtin-agent-design-patterns/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>AI 에이전트를 제대로 활용하려면 ReAct, 라우팅, 병렬 처리, 평가-개선 루프, CodeAct 같은 디자인 패턴을 직접 하네스로 구현해야 할 것 같지만, 실은 <strong>대표적인 에이전트 디자인 패턴 12가지 중 8가지는 Claude Code 안에 이미 기본 내장</strong> 되어 있습니다. Threads의 <code>@yodadayo.ai</code> 님이 <strong>2026년 12월 24일 Claude Code 공식 문서</strong> 를 기준으로 정리한 8가지 내장 패턴과 실전 사용법, 그리고 커뮤니티 댓글에서 보충된 <code>Code Mode</code> 실행 주의사항까지 한눈에 볼 수 있게 정리했습니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 Threads 포스트 및 작성자 연속 답글</strong>: <a href="https://www.threads.com/share/FRqcTbwsY">https://www.threads.com/share/FRqcTbwsY</a> → <a href="https://www.threads.com/@yodadayo.ai/post/DhUXyPyEst2">https://www.threads.com/@yodadayo.ai/post/DhUXyPyEst2</a> (작성자: <code>@yodadayo.ai</code>, 2026-12-24 Claude Code 공식 문서 기준, 댓글 보충: <code>@teamdocore</code> — 추출 방식: <code>browser</code> (<code>agent-browser</code>))</li>
+<li><strong>인용된 선행 정리 스레드</strong>: <code>@yodadayo.ai</code> 의 &ldquo;에이전트 디자인 패턴 12가지&rdquo; (실행 흐름 4종 · 역할 분담 4종 · 컨텍스트 관리 2종 · 코드 기반 실행 2종)</li>
+</ul>
+<hr>
+<h2 id="1-12가지-에이전트-디자인-패턴-중-claude-code가-기본-제공하는-8가지-지도">1. 12가지 에이전트 디자인 패턴 중 Claude Code가 기본 제공하는 8가지 지도</h2>
+<p>원문 작성자는 에이전트의 실행 순서, 역할 분담, 컨텍스트 관리, 코드 기반 실행을 아우르는 12가지 대표 디자인 패턴 중 <strong>8가지를 별도 구현 없이 Claude Code에서 바로 사용할 수 있다</strong> 고 정리합니다.</p>
+<table>
+  <thead>
+      <tr>
+          <th>영역</th>
+          <th>패턴</th>
+          <th>Claude Code 내장 여부</th>
+          <th>Claude Code 대응 기능</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>실행 흐름</strong></td>
+          <td>프롬프트 체이닝</td>
+          <td>미내장 (외부/스킬 구성)</td>
+          <td>—</td>
+      </tr>
+      <tr>
+          <td><strong>실행 흐름</strong></td>
+          <td><strong>① ReAct</strong></td>
+          <td><strong>내장</strong></td>
+          <td>기본 작업 루프 (추론 → 도구 실행 → 재추론)</td>
+      </tr>
+      <tr>
+          <td><strong>실행 흐름</strong></td>
+          <td><strong>③ 라우팅</strong></td>
+          <td><strong>내장</strong></td>
+          <td>메인 에이전트의 서브에이전트 선택 (<code>Explore</code>, <code>Plan</code> 등)</td>
+      </tr>
+      <tr>
+          <td><strong>실행 흐름</strong></td>
+          <td><strong>④ 병렬 처리</strong></td>
+          <td><strong>내장</strong></td>
+          <td>동시 서브에이전트 실행 (세션당 기본 최대 64개)</td>
+      </tr>
+      <tr>
+          <td><strong>역할 분담</strong></td>
+          <td><strong>⑤ 오케스트레이터와 워커</strong></td>
+          <td><strong>내장</strong></td>
+          <td>메인 에이전트(분배·취합) ↔ 서브에이전트(실행·요약)</td>
+      </tr>
+      <tr>
+          <td><strong>역할 분담</strong></td>
+          <td>핸드오프</td>
+          <td>미내장</td>
+          <td>—</td>
+      </tr>
+      <tr>
+          <td><strong>역할 분담</strong></td>
+          <td><strong>② 평가와 개선</strong></td>
+          <td><strong>내장</strong></td>
+          <td><code>/goal</code> (소형 평가 모델의 완료 조건 검증 루프)</td>
+      </tr>
+      <tr>
+          <td><strong>역할 분담</strong></td>
+          <td><strong>⑧ 어드바이저</strong></td>
+          <td><strong>내장 (종료 예정)</strong></td>
+          <td><code>/advisor</code> (2027-01-05 구독·콘솔 지원 종료 예정)</td>
+      </tr>
+      <tr>
+          <td><strong>컨텍스트 관리</strong></td>
+          <td>RLM · ReFold</td>
+          <td>미내장</td>
+          <td>—</td>
+      </tr>
+      <tr>
+          <td><strong>코드 기반 실행</strong></td>
+          <td><strong>⑥ CodeAct</strong></td>
+          <td><strong>내장 (실험 기능)</strong></td>
+          <td><code>Code Mode</code> (JavaScript 코드로 도구 묶음 실행)</td>
+      </tr>
+      <tr>
+          <td><strong>코드 기반 실행</strong></td>
+          <td><strong>⑦ COS</strong></td>
+          <td><strong>내장</strong></td>
+          <td><code>워크플로</code> (서브에이전트 협업을 코드로 실행, 최대 1,000개)</td>
+      </tr>
+  </tbody>
+</table>
+<pre class="mermaid">flowchart TD
+    Root["Claude Code 내장 에이전트 패턴 8가지"] --> G1["단일 루프 · 자기 검증<br>① ReAct · ② 평가와 개선(/goal)"]
+    Root --> G2["서브에이전트 협업<br>③ 라우팅 · ④ 병렬 처리(64) · ⑤ 오케스트레이터-워커"]
+    Root --> G3["코드 기반 실행<br>⑥ CodeAct(Code Mode) · ⑦ COS(워크플로 1,000)"]
+    Root --> G4["상위 모델 자문<br>⑧ 어드바이저(/advisor · 2027-01-05 종료 예정)"]
+
+    classDef rootTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef loopTone fill:#c0ecd3,stroke:#5ca378,color:#333
+    classDef subTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef codeTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef warnTone fill:#ffc8c4,stroke:#c96b65,color:#333
+
+    class Root rootTone
+    class G1 loopTone
+    class G2 subTone
+    class G3 codeTone
+    class G4 warnTone</pre><hr>
+<h2 id="2-기본-실행과-자기-검증--react와--평가와-개선-goal">2. 기본 실행과 자기 검증: ① ReAct와 ② 평가와 개선 (<code>/goal</code>)</h2>
+<h3 id="-react-claude-code의-기본-작업-루프">① ReAct: Claude Code의 기본 작업 루프</h3>
+<p><strong>ReAct</strong> 는 추론(<strong>Reasoning</strong>)과 행동(<strong>Acting</strong>)을 결합한 패턴입니다. 모델이 무엇을 할지 생각하고, 파일 읽기·검색·수정·터미널 실행 같은 도구를 호출한 뒤, 돌아온 결과를 관찰해 다음 행동을 다시 결정합니다. Claude Code는 사용자가 별도 설정을 하지 않아도 작업이 끝날 때까지 이 ReAct 루프를 기본으로 반복합니다.</p>
+<h3 id="-평가와-개선-goal-작업-모델과-평가-모델의-분리">② 평가와 개선 (<code>/goal</code>): 작업 모델과 평가 모델의 분리</h3>
+<p>일반 세션에서는 Claude Code가 스스로 &ldquo;다 했다&rdquo; 고 판단하면 그대로 작업을 마칩니다. 반면 <strong><code>/goal</code></strong> 을 사용하면 <strong>작업하는 메인 모델</strong> 과 <strong>완료 여부를 판정하는 별도의 작은 평가 모델</strong> 이 분리됩니다.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/goal 테스트 전부 통과하고 lint 에러 없을 때까지 고쳐줘
+</span></span></code></pre></div><p>메인 모델이 작업을 끝내려고 할 때마다 작은 평가 모델이 대화 기록을 읽고 목표 조건이 실제로 충족되었는지 점검합니다. 조건이 아직 미달이면 부족한 지점을 구체적으로 피드백하고, 메인 모델이 그 피드백을 받아 이어서 수정합니다.</p>
+<pre class="mermaid">flowchart TD
+    Start["사용자 목표 입력<br>/goal 테스트 통과 + lint 에러 0"] --> Act["메인 모델 ReAct 루프<br>(추론 → 도구 실행 → 코드 수정)"]
+    Act --> TryEnd["메인 모델이 종료 시도"]
+    TryEnd --> Eval["별도의 작은 평가 모델<br>대화 기록과 완료 조건 검증"]
+    Eval -->|"조건 미달 (부족한 점 피드백)"| Act
+    Eval -->|"모든 조건 충족"| Done["작업 최종 완료"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef procTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef evalTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class Start inTone
+    class Act,TryEnd procTone
+    class Eval evalTone
+    class Done okTone</pre><hr>
+<h2 id="3-서브에이전트-협업-3종-세트--라우팅--병렬-처리--오케스트레이터와-워커">3. 서브에이전트 협업 3종 세트: ③ 라우팅, ④ 병렬 처리, ⑤ 오케스트레이터와 워커</h2>
+<p>복잡한 코드베이스를 다룰 때 Claude Code는 세 가지 멀티에이전트 패턴을 자연스럽게 결합해 동작합니다.</p>
+<ul>
+<li><strong>③ 라우팅 (Routing)</strong>: Claude Code에는 코드 검색에 특화된 <code>Explore</code>, 계획을 수립하는 <code>Plan</code>, 조사부터 수정까지 수행하는 <code>general-purpose</code> 등 목적별 서브에이전트가 내장되어 있습니다. 각 서브에이전트 정의에 &ldquo;언제 사용하는지&rdquo; 가 명시되어 있어, 사용자와 대화하는 메인 에이전트가 요청 성격을 보고 적절한 에이전트로 라우팅합니다.</li>
+<li><strong>④ 병렬 처리 (Parallelization)</strong>: 예를 들어 <code>&quot;인증, DB, API 코드를 서브에이전트로 나눠서 조사해줘&quot;</code> 라고 지시하면 3개의 서브에이전트가 각 영역을 맡아 동시에 탐색합니다. 원문에 따르면 Claude Code는 <strong>한 세션에서 기본 최대 64개</strong> 의 서브에이전트를 동시에 실행할 수 있습니다.</li>
+<li><strong>⑤ 오케스트레이터와 워커 (Orchestrator-Workers)</strong>: 작업을 쪼개 배분하는 메인 에이전트가 <strong>오케스트레이터</strong>, 개별 업무를 수행하는 서브에이전트가 <strong>워커</strong> 역할을 맡습니다. 각 워커가 탐색·작업 결과를 요약해서 돌려주면 메인 에이전트가 이를 취합해 최종 답변이나 통합 수정으로 연결합니다.</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    U["사용자 요청<br>'인증 · DB · API 코드를 나눠서 조사해줘'"] --> O["메인 에이전트 (오케스트레이터)<br>요청 분석 및 서브에이전트 라우팅"]
+    O --> W1["워커 1 (Explore)<br>인증 모듈 조사"]
+    O --> W2["워커 2 (Explore)<br>DB 레이어 조사"]
+    O --> W3["워커 3 (Explore)<br>API 엔드포인트 조사"]
+    W1 -->|"요약 결과 반환"| Agg["메인 에이전트 결과 취합<br>(세션당 기본 최대 64개 동시 실행)"]
+    W2 -->|"요약 결과 반환"| Agg
+    W3 -->|"요약 결과 반환"| Agg
+    Agg --> Ans["통합 분석 답변 출력"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef orchTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef workTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class U inTone
+    class O,Agg orchTone
+    class W1,W2,W3 workTone
+    class Ans okTone</pre><hr>
+<h2 id="4-코드-기반-실행-패턴--codeact-code-mode와--cos-워크플로">4. 코드 기반 실행 패턴: ⑥ CodeAct (<code>Code Mode</code>)와 ⑦ COS (<code>워크플로</code>)</h2>
+<p>기존 툴 콜 방식은 모델이 도구를 한 번 부를 때마다 전체 결과를 컨텍스트로 다시 읽어야 해서 턴 수와 토큰이 빠르게 불어납니다. Claude Code는 이를 해결하는 두 가지 코드 기반 실행 패턴을 제공합니다.</p>
+<h3 id="-codeact--code-mode-실험-기능">⑥ CodeAct → <code>Code Mode</code> (실험 기능)</h3>
+<p>원래 Claude Code는 &ldquo;파일 검색 → 수정 → 테스트&rdquo; 를 한 단계씩 도구로 호출하며 매번 중간 결과를 읽습니다. <strong><code>Code Mode</code></strong> 를 켜면 모델이 이 세 단계를 <strong>하나의 JavaScript 코드로 작성해 한 번에 실행하고, 꼭 필요한 최종 결과만</strong> 읽어들입니다.</p>
+<p>댓글에서 <code>@teamdocore</code> 님이 공식 문서 기준으로 공유한 활성화 및 재개 주의사항도 실무에 중요합니다.</p>
+<ul>
+<li><strong>활성화 방법 (macOS / Linux)</strong>: 터미널에서 <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude</code> 로 실행한 뒤, 처음 표시되는 확인 창에서 <code>Yes, turn on Code Mode</code> 를 선택하면 해당 세션에서만 켜집니다.</li>
+<li><strong>세션 재개 주의</strong>: 이 세션을 나중에 <code>claude --resume</code> 으로 이어 열 때도 <strong>반드시 같은 환경 변수(<code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>)를 앞에 붙여야</strong> 하며, 변수를 빼면 세션이 열리지 않는다고 공식 문서에 명시되어 있습니다.</li>
+</ul>
+<h3 id="기존-방식-도구-1회-호출마다-컨텍스트-왕복">기존 방식: 도구 1회 호출마다 컨텍스트 왕복</h3>
+<pre class="mermaid">flowchart TD
+    A1["도구 1: 파일 검색"] --> R1["전체 검색 결과 컨텍스트 유입"]
+    R1 --> A2["도구 2: 파일 수정"]
+    A2 --> R2["수정 결과 컨텍스트 유입"]
+    R2 --> A3["도구 3: 테스트 실행"]
+    A3 --> R3["테스트 로그 컨텍스트 유입"]
+
+    classDef stepTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef warnTone fill:#ffc8c4,stroke:#c96b65,color:#333
+
+    class A1,A2,A3 stepTone
+    class R1,R2,R3 warnTone</pre><h3 id="code-mode-codeact-방식-js-코드-일괄-실행-후-핵심-결과만-수신">Code Mode (CodeAct) 방식: JS 코드 일괄 실행 후 핵심 결과만 수신</h3>
+<pre class="mermaid">flowchart TD
+    C1["검색 · 수정 · 테스트 절차를<br>JavaScript 코드 하나로 작성"] --> C2["샌드박스에서 일괄 실행"]
+    C2 --> C3["필요한 최종 결과만 요약 반환<br>(왕복 턴 · 컨텍스트 절감)"]
+
+    classDef codeTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class C1,C2 codeTone
+    class C3 okTone</pre><h3 id="-cos--워크플로-workflows">⑦ COS → <code>워크플로</code> (Workflows)</h3>
+<p><strong>COS</strong> 는 CodeAct와 발상이 같지만, 단일 도구 대신 <strong>서브에이전트 간의 협업 절차를 코드로 설계하고 실행</strong> 합니다. Claude Code에서는 이를 <strong>워크플로</strong> 라고 부릅니다.</p>
+<ul>
+<li>메인 에이전트가 &ldquo;어떤 서브에이전트에게 무엇을 맡기고, 결과를 어떻게 취합할지&rdquo; 를 코드로 작성해 실행한 뒤 <strong>최종 결과만</strong> 돌려받습니다.</li>
+<li><strong>파일 500개 마이그레이션</strong> 처럼 대화형 프롬프트로 감당하기 어려운 대규모 작업에 적합합니다.</li>
+<li>워크플로 하나에서 <strong>서브에이전트 최대 1,000개</strong>, <strong>동시 실행 기본 16개</strong> 까지 확장할 수 있습니다.</li>
+</ul>
+<hr>
+<h2 id="5--어드바이저-advisor와-2027년-1월-5일-지원-종료-안내">5. ⑧ 어드바이저 (<code>/advisor</code>)와 2027년 1월 5일 지원 종료 안내</h2>
+<p><strong>어드바이저</strong> 패턴은 평소 작업 모델이 일하다가 어려운 분기점에서만 더 강력한 모델에게 조언을 구하는 방식입니다. Claude Code에서는 <code>/advisor opus</code> 처럼 조언 모델을 지정해 두면, 메인 에이전트가 다음과 같은 시점에 알아서 조언을 요청합니다.</p>
+<ul>
+<li>구현 방법을 최종 결정하기 전</li>
+<li>동일한 에러가 반복적으로 발생할 때</li>
+<li>작업을 마무리하고 종료하기 전</li>
+</ul>
+<p>다만 원문은 중요한 변경 사항을 함께 짚어 줍니다.</p>
+<ul>
+<li><strong>종료 일정</strong>: 구독·콘솔 계정 기준 <strong><code>/advisor</code> 기능은 2027년 1월 5일에 지원이 종료</strong> 됩니다.</li>
+<li><strong>우회 및 공식 권장 방향</strong>: 환경 변수를 설정하면 종료 이후에도 당분간 사용할 수는 있지만, Anthropic 공식 문서는 어드바이저 없이도 충분히 잘 동작하도록 Claude Code를 최적화했으므로 <strong>강한 모델 하나를 선택해 사용하는 것</strong> 을 권장합니다.</li>
+<li><strong>API 도구 유지</strong>: CLI의 <code>/advisor</code> 명령과 별개로 <strong>API에서 제공하는 어드바이저 도구는 계속 사용</strong> 할 수 있습니다.</li>
+</ul>
+<pre class="mermaid">flowchart TD
+    Work["작업 모델 실행 중"] --> Trig{"조언 트리거 발생?<br>(구현 결정 전 · 동일 에러 반복 · 종료 전)"}
+    Trig -->|"예"| Adv["/advisor 지정 상위 모델<br>(예: opus)에 자문 요청"]
+    Adv --> Work
+    Trig -->|"참고: 2027-01-05 이후"| Sunset["구독 · 콘솔 /advisor 종료 예정<br>(강한 단일 모델 사용 권장 · API 도구는 유지)"]
+
+    classDef workTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef decTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef advTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef warnTone fill:#ffc8c4,stroke:#c96b65,color:#333
+
+    class Work workTone
+    class Trig decTone
+    class Adv advTone
+    class Sunset warnTone</pre><hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>12개 중 8개가 기본 내장</strong>: 프롬프트 체이닝·핸드오프·RLM·ReFold를 제외한 8가지 핵심 에이전트 패턴이 Claude Code에 이미 통합되어 있습니다.</li>
+<li><strong>단일 세션 품질 끌어올리기</strong>: 기본 <code>ReAct</code> 루프 위에 <code>/goal</code> 을 얹으면 별도의 작은 평가 모델이 테스트·lint 완료 여부를 끝까지 검증해 미완성 종료를 막아 줍니다.</li>
+<li><strong>서브에이전트 확장성</strong>: <code>Explore</code>/<code>Plan</code>/<code>general-purpose</code> <strong>라우팅</strong>, 세션당 <strong>기본 64개 병렬 처리</strong>, <strong>오케스트레이터-워커</strong> 요약 취합이 기본 동작합니다.</li>
+<li><strong>대규모·고효율 코드 실행</strong>: <code>Code Mode</code>(CodeAct, <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code> 필요 및 <code>--resume</code> 시 동일 변수 필수)는 도구 호출을 JS로 묶고, <code>워크플로</code>(COS)는 서브에이전트 최대 1,000개(동시 기본 16개)를 코드로 지휘합니다.</li>
+<li><strong><code>/advisor</code> 변화 주의</strong>: 구독·콘솔 계정의 <code>/advisor</code> 는 <strong>2027년 1월 5일 지원 종료</strong> 예정이며, 공식 문서에서는 강한 단일 모델 사용을 권장합니다(API 어드바이저 도구는 유지).</li>
+</ul>
+<hr>
+<h2 id="결론">결론</h2>
+<p>에이전트 디자인 패턴을 공부할 때 가장 흔한 함정은 모든 패턴을 외부 프레임워크로 직접 조립하려는 시도입니다. Claude Code가 이미 내장한 8가지 패턴—특히 일상 작업의 <strong><code>/goal</code></strong> 과 <strong>서브에이전트 병렬 조사</strong>, 대규모 마이그레이션의 <strong>워크플로(COS)</strong>—이 각각 어떤 문제에 대응하는지만 정확히 구분해도 별도 하네스 없이 실무 생산성을 크게 높일 수 있습니다. 원문 작성자 역시 댓글에서 <code>Code Mode</code> 나 <code>COS</code> 는 일상 작업에서는 굳이 쓰지 않는다고 솔직히 밝힌 만큼, 평소에는 ReAct·<code>/goal</code>·서브에이전트 병렬 처리부터 익히고 파일 수백 개 단위 작업이 필요할 때 코드 기반 패턴을 꺼내 쓰는 접근이 가장 현실적입니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 24일 14시 55분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-23-developer-indie-builder-morning-sites-top5-rankspace/" rel="prev">
+        <span>개발자·1인 빌더가 아침마다 열어보는 필수 트렌드 사이트 TOP 5와 RankSpace 활용법</span>
+      </a>
+    </li>
+     
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-26-woori-dongne-matgo-free-online-game/" rel="next">
+        <span>우리동네 맞고 — 광고 없는 무료 온라인 맞고(고스톱) 웹 게임 공개</span>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-12가지-에이전트-디자인-패턴-중-claude-code가-기본-제공하는-8가지-지도">1. 12가지 에이전트 디자인 패턴 중 Claude Code가 기본 제공하는 8가지 지도</a></li>
+    <li><a href="#2-기본-실행과-자기-검증--react와--평가와-개선-goal">2. 기본 실행과 자기 검증: ① ReAct와 ② 평가와 개선 (<code>/goal</code>)</a>
+      <ul>
+        <li><a href="#-react-claude-code의-기본-작업-루프">① ReAct: Claude Code의 기본 작업 루프</a></li>
+        <li><a href="#-평가와-개선-goal-작업-모델과-평가-모델의-분리">② 평가와 개선 (<code>/goal</code>): 작업 모델과 평가 모델의 분리</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-서브에이전트-협업-3종-세트--라우팅--병렬-처리--오케스트레이터와-워커">3. 서브에이전트 협업 3종 세트: ③ 라우팅, ④ 병렬 처리, ⑤ 오케스트레이터와 워커</a></li>
+    <li><a href="#4-코드-기반-실행-패턴--codeact-code-mode와--cos-워크플로">4. 코드 기반 실행 패턴: ⑥ CodeAct (<code>Code Mode</code>)와 ⑦ COS (<code>워크플로</code>)</a>
+      <ul>
+        <li><a href="#-codeact--code-mode-실험-기능">⑥ CodeAct → <code>Code Mode</code> (실험 기능)</a></li>
+        <li><a href="#기존-방식-도구-1회-호출마다-컨텍스트-왕복">기존 방식: 도구 1회 호출마다 컨텍스트 왕복</a></li>
+        <li><a href="#code-mode-codeact-방식-js-코드-일괄-실행-후-핵심-결과만-수신">Code Mode (CodeAct) 방식: JS 코드 일괄 실행 후 핵심 결과만 수신</a></li>
+        <li><a href="#-cos--워크플로-workflows">⑦ COS → <code>워크플로</code> (Workflows)</a></li>
+      </ul>
+    </li>
+    <li><a href="#5--어드바이저-advisor와-2027년-1월-5일-지원-종료-안내">5. ⑧ 어드바이저 (<code>/advisor</code>)와 2027년 1월 5일 지원 종료 안내</a></li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/claude-code/" class="badge badge-secondary">Claude-Code</a>
+    <a href="/tags/agents/" class="badge badge-secondary">Agents</a>
+    <a href="/tags/workflow/" class="badge badge-secondary">Workflow</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
