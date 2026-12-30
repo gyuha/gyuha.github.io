@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'ByteDance DeerFlow 2.0 심층 분석: GitHub 8.7만 스타를 모은 MIT 오픈소스 슈퍼 에이전트 하네스'" />
+  <title>ByteDance DeerFlow 2.0 심층 분석: GitHub 8.7만 스타를 모은 MIT 오픈소스 슈퍼 에이전트 하네스  | 신규하 블로그</title>
+  <meta property="og:title" content="ByteDance DeerFlow 2.0 심층 분석: GitHub 8.7만 스타를 모은 MIT 오픈소스 슈퍼 에이전트 하네스" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-29"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-29-bytedance-deerflow-2-super-agent-harness/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="agents" />
+  
+  <meta property="og:tags" content="workflow" />
+  
+  <meta property="og:tags" content="docker" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://go-stop.gyuha.com/">우리동네 맞고</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-29-bytedance-deerflow-2-super-agent-harness/">
+          <h1>
+            ByteDance DeerFlow 2.0 심층 분석: GitHub 8.7만 스타를 모은 MIT 오픈소스 슈퍼 에이전트 하네스
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-29-bytedance-deerflow-2-super-agent-harness/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>단순히 채팅창에서 답변만 돌려주는 AI 도구를 넘어, 하나의 목표를 주면 스스로 팀을 꾸려 조사·분석·코드 작성·파일 납품까지 끝내는 <strong>오픈소스 슈퍼 에이전트 하네스</strong> 가 주목받고 있습니다. X의 <code>@RachidSettas</code>(MX狗哥)가 소개한 바이트댄스(ByteDance)의 <strong>DeerFlow</strong>(<code>bytedance/deer-flow</code>)는 2026년 2월 2.0 대규모 개편 직후 GitHub Trending 1위에 올랐으며, 2026년 12월 29일 기준 <strong>GitHub 스타 87,195개, 포크 12,484개</strong> 를 기록 중입니다. 원문 트윗의 핵심 포인트와 공식 GitHub 저장소 문서를 교차 검증해 DeerFlow 2.0의 아키텍처, 5대 비즈니스 활용 시나리오, 그리고 Docker 기반 배포 절차를 정리했습니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 X 포스트</strong>: <a href="https://x.com/RachidSettas/status/2137425814723719300">https://x.com/RachidSettas/status/2137425814723719300</a> (작성자: <code>MX狗哥</code> <code>@RachidSettas</code>, 2026-12-28 — 추출 방식: FxTwitter API)</li>
+<li><strong>공식 GitHub 저장소</strong>: <a href="https://github.com/bytedance/deer-flow">https://github.com/bytedance/deer-flow</a> (추출 방식: GitHub REST API — 2026-12-29 기준 ★87,195 / Fork 12,484 / Python 3.12+ · Node.js 22+ / MIT 라이선스)</li>
+<li><strong>공식 웹사이트</strong>: <a href="https://deerflow.tech/">https://deerflow.tech/</a> (로그인 없이 열람 가능한 공식 데모 쇼케이스 제공)</li>
+</ul>
+<hr>
+<h2 id="1-deerflow-20이란-무엇인가-딥-리서치-도구에서-슈퍼-에이전트-하네스로">1. DeerFlow 2.0이란 무엇인가: 딥 리서치 도구에서 &lsquo;슈퍼 에이전트 하네스&rsquo;로</h2>
+<p><strong>DeerFlow</strong>(<strong>D</strong>eep <strong>E</strong>xploration and <strong>E</strong>fficient <strong>R</strong>esearch <strong>Flow</strong>)는 원래 딥 리서치 프레임워크(v1, 현재 <code>main-1.x</code> 브랜치로 유지)로 출발했지만, 커뮤니티가 이를 데이터 파이프라인, 슬라이드 덱 제작, 대시보드 구축, 콘텐츠 자동화로 확장해 쓰는 모습을 보고 바이트댄스가 <strong>v1과 코드를 공유하지 않는 완전 재작성(ground-up rewrite)으로 내놓은 2.0 슈퍼 에이전트 하네스</strong> 입니다.</p>
+<p>LangGraph와 LangChain 위에 구축된 DeerFlow 2.0은 몇 분에서 몇 시간까지 걸리는 <strong>장기 실행(long-horizon) 복합 작업</strong> 을 처리하기 위해 파일시스템, 장기 메모리, 스킬, 샌드박스 실행 환경, 서브에이전트 오케스트레이션, 메시지 게이트웨이를 기본 내장(batteries included)하고 있습니다.</p>
+<h3 id="기존-방식-단일-채팅형-ai의-순차-처리">기존 방식: 단일 채팅형 AI의 순차 처리</h3>
+<pre class="mermaid">flowchart TD
+    U1["복합 업무 지시<br>(시장 조사 + 경쟁사 분석 + PPT 제작)"] --> C1["단일 AI 모델이<br>채팅창에서 텍스트만 순차 생성"]
+    C1 --> L1["컨텍스트 누적 · 실행 환경 부재<br>사용자가 직접 복사 · 코드 실행 · 문서 편집"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef warnTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef failTone fill:#ffc8c4,stroke:#c96b65,color:#333
+
+    class U1 inTone
+    class C1 warnTone
+    class L1 failTone</pre><h3 id="deerflow-20-방식-슈퍼-에이전트-하네스-기반-병렬-실행-및-산출물-납품">DeerFlow 2.0 방식: 슈퍼 에이전트 하네스 기반 병렬 실행 및 산출물 납품</h3>
+<pre class="mermaid">flowchart TD
+    U2["복합 업무 지시"] --> Lead["메인 에이전트<br>(계획 수립 · 작업 분해 · 배분 · 취합)"]
+    Lead --> Sub["복수의 서브에이전트 병렬 실행<br>(Skills · MCP · 장기 메모리 공유)"]
+    Sub --> Box["독립 샌드박스(Docker / boxd / veFaaS)<br>파일 입출력 · 코드 실행 · 차트/PPT 생성"]
+    Box --> Out["완성된 보고서 · 코드 · PPT 파일 납품"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef orchTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef execTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class U2 inTone
+    class Lead orchTone
+    class Sub,Box execTone
+    class Out okTone</pre><hr>
+<h2 id="2-deerflow를-구성하는-5가지-핵심-아키텍처">2. DeerFlow를 구성하는 5가지 핵심 아키텍처</h2>
+<p>트윗과 공식 저장소 문서를 종합하면 DeerFlow 2.0의 경쟁력은 다음 다섯 가지 설계 축에 모여 있습니다.</p>
+<ol>
+<li><strong>멀티에이전트 협업 (Sub-Agents &amp; Task Delegation)</strong>: 메인 에이전트가 전체 계획을 세우고 작업을 쪼개 배분·취합하며, 서브에이전트들이 개별 임무를 병렬로 수행합니다. 공식 문서는 스레드별 자식 히스토리 추적(SQLite 체크포인트), 서브에이전트별 도구 제한, 배치 복구, 그리고 SQLite/PostgreSQL 영속성을 지원하는 <strong>Agent Teams 확장</strong>(<code>deerflow-extension-agent-teams</code>)까지 제공합니다.</li>
+<li><strong>내장 Skills 스킬 시스템 및 MCP 연동</strong>: 딥 리서치, 데이터 분석, 웹사이트 개발, PPT 제작, 이미지·영상 생성 같은 도메인 작업을 모듈화된 스킬과 도구로 처리합니다. 사용자가 자신의 비즈니스에 맞는 커스텀 스킬을 직접 추가할 수 있고, MCP 서버 및 Claude Code 연동도 공식 지원합니다.</li>
+<li><strong>독립 샌드박스 실행 환경 (Sandbox)</strong>: Docker 격리 실행을 기본으로 세션별 독립 워크스페이스를 제공합니다. 채팅창에 조언만 띄우는 대신 실제 샌드박스 안에서 파일을 읽고 쓰며, 코드를 실행해 데이터를 처리하고 차트와 최종 납품 파일을 생성합니다. 클라우드·고급 환경에서는 <code>boxd</code> 나 BytePlus <code>veFaaS</code> 샌드박스 프로바이더도 선택할 수 있습니다.</li>
+<li><strong>크로스 세션 장기 메모리 (Long-Term Memory)</strong>: 사용자의 작업 선호도, 비즈니스 배경, 프로젝트 요구사항을 세션 간 지속 축적해 새 대화를 열 때마다 업무 맥락을 처음부터 다시 설명할 필요가 없습니다(공식 문서 기준 <code>OpenViking</code> 메모리 백엔드 연동도 지원).</li>
+<li><strong>특정 모델 비종속 (Model-Agnostic)</strong>: Doubao(豆包), DeepSeek(웹 검색·thinking 모드·인용 발췌 지원), GPT, Claude, Gemini 등 주요 LLM을 특정 벤더 락인 없이 작업 난이도와 비용에 맞춰 자유롭게 조합할 수 있습니다.</li>
+</ol>
+<p>여기에 공식 저장소는 에이전트 프로토타이핑·단계별 검사·실패 리플레이·벤치마크를 지원하는 데스크톱 자매 프로젝트 <strong><a href="https://github.com/deer-flow/llm-space">LLM Space</a></strong> 와 BytePlus의 검색·크롤링 툴셋 <strong>InfoQuest</strong> 통합도 함께 제공하고 있습니다.</p>
+<pre class="mermaid">flowchart TD
+    Core["DeerFlow 2.0 SuperAgent Harness<br>(LangGraph + LangChain)"] --> A1["멀티에이전트 오케스트레이션<br>서브에이전트 병렬 위임 · 체크포인트 · Agent Teams"]
+    Core --> A2["Skills & MCP 계층<br>리서치 · 데이터 · 웹 · PPT · 이미지/영상 · 커스텀 스킬"]
+    Core --> A3["격리 샌드박스 계층<br>Docker 기본 · boxd · BytePlus veFaaS"]
+    Core --> A4["장기 메모리 & 모델 라우팅<br>크로스 세션 기억(OpenViking) · GPT/Claude/Gemini/DeepSeek/Doubao"]
+
+    classDef coreTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef modTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef infraTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef memTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class Core coreTone
+    class A1,A2 modTone
+    class A3 infraTone
+    class A4 memTone</pre><hr>
+<h2 id="3-실전-병렬-워크플로우-예시-해외-창업-조사부터-ppt-납품까지">3. 실전 병렬 워크플로우 예시: 해외 창업 조사부터 PPT 납품까지</h2>
+<p>트윗은 DeerFlow가 단일 채팅 모델과 어떻게 다르게 일하는지 &ldquo;<strong>해외 창업 프로젝트 시장 조사 → 경쟁사 분석 → 비즈니스 모델 분해 → 최종 PPT 제작</strong>&rdquo; 사례로 구체적으로 보여 줍니다.</p>
+<pre class="mermaid">flowchart TD
+    Task["사용자 지시<br>'해외 창업 프로젝트 조사 및 최종 PPT 제작'"] --> Plan["메인 에이전트<br>전체 계획 수립 및 4개 병렬 태스크 분해"]
+    Plan --> S1["서브에이전트 1<br>업계 동향 · 시장 자료 수집"]
+    Plan --> S2["서브에이전트 2<br>주요 경쟁사 · 제품 분석"]
+    Plan --> S3["서브에이전트 3<br>샌드박스 코드 실행 · 데이터 분석"]
+    Plan --> S4["서브에이전트 4<br>비즈니스 모델 분해 · 보고서 초안"]
+    S1 --> Merge["메인 에이전트 결과 취합 및 교차 검증"]
+    S2 --> Merge
+    S3 --> Merge
+    S4 --> Merge
+    Merge --> PPT["PPT 스킬 실행 → 최종 프레젠테이션 파일 납품"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef planTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef workTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef outTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class Task inTone
+    class Plan,Merge planTone
+    class S1,S2,S3,S4 workTone
+    class PPT outTone</pre><p>핵심은 한 에이전트가 모든 단계를 처음부터 끝까지 순차적으로 끌어안지 않고, <strong>독립된 조사·분석을 병렬로 끝낸 뒤 샌드박스 안에서 실제 문서 파일로 마감한다</strong> 는 점입니다.</p>
+<hr>
+<h2 id="4-mit-라이선스-기반-5대-산업별-2차-개발자동화-시나리오">4. MIT 라이선스 기반 5대 산업별 2차 개발·자동화 시나리오</h2>
+<p>트윗 작성자가 DeerFlow의 가장 큰 상업적 가치로 꼽는 지점은 <strong>MIT 오픈소스 라이선스</strong> 입니다. 에이전트 스케줄링, 작업 분해, 장기 메모리, 파일 처리, 툴 호출 같은 하부 인프라를 바이트댄스가 이미 구축해 두었기 때문에, 1인 기업이나 에이전시·개발팀은 이를 특정 버티컬 산업에 맞게 커스터마이징해 사내 자동화나 B2B 구축 서비스로 확장할 수 있습니다.</p>
+<table>
+  <thead>
+      <tr>
+          <th>산업 / 팀 유형</th>
+          <th>DeerFlow 기반 자동화 파이프라인 예시</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>1인 미디어·콘텐츠 스튜디오</strong></td>
+          <td>실시간 트렌드 수집 → 기획·주제 선별 → 팩트체크 → 카피라이팅 → 콘텐츠 제작</td>
+      </tr>
+      <tr>
+          <td><strong>크로스보더 이커머스 팀</strong></td>
+          <td>해외 유망 상품 소싱 → 경쟁사 가격·리뷰 모니터링 → 시장 조사 → 다국어 마케팅</td>
+      </tr>
+      <tr>
+          <td><strong>무역·B2B 영업 회사</strong></td>
+          <td>잠재 고객 정보 수집 → 기업 배경 조사 → 맞춤형 콜드메일(개발서신) 작성</td>
+      </tr>
+      <tr>
+          <td><strong>비즈니스 컨설팅 스튜디오</strong></td>
+          <td>산업 리서치 → 정량 데이터 분석 → 사업 보고서 및 발표용 PPT 납품</td>
+      </tr>
+      <tr>
+          <td><strong>1인 개발자·인디 빌더</strong></td>
+          <td>요구사항 분석 → 제품 설계 → 코드 구현 → 자동화 테스트</td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="5-docker-우선-빠른-시작과-코딩-에이전트-원라인-배포">5. Docker 우선 빠른 시작과 코딩 에이전트 원라인 배포</h2>
+<h3 id="1-코딩-에이전트claude-code--codex--cursor에게-배포-맡기기">1) 코딩 에이전트(Claude Code · Codex · Cursor)에게 배포 맡기기</h3>
+<p>공식 README와 원문 트윗 모두 직접 환경을 잡기 번거로운 사용자를 위해 <strong>코딩 에이전트용 원라인 부트스트랩 프롬프트</strong> 를 제공합니다.</p>
+<p><strong>공식 README 영문 원라인 프롬프트</strong></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Help me clone DeerFlow if needed, then bootstrap it for local development by following https://raw.githubusercontent.com/bytedance/deer-flow/main/Install.md
+</span></span></code></pre></div><p><strong>한국어 적용 버전 (트윗 안내 기반)</strong></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>GitHub에서 bytedance/deer-flow 저장소를 확인하고 공식 Install.md 문서를 읽어 로컬 환경을 점검해 줘. Docker가 가능하면 Docker 기반으로 우선 배포하고, LLM API 키·멀티에이전트·장기 메모리·Skills 설정까지 완료하도록 도와줘.
+</span></span></code></pre></div><h3 id="2-수동-quick-start-docker-권장-vs-로컬-개발">2) 수동 Quick Start (Docker 권장 vs 로컬 개발)</h3>
+<p>직접 터미널에서 설치할 경우 <code>make setup</code> 대화형 마법사로 약 2분 만에 <code>config.yaml</code> 과 <code>.env</code> 를 구성한 뒤 Docker 또는 로컬 모드로 실행할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#57606a"># 1. 저장소 클론 및 대화형 초기 설정 (약 2분, config.yaml 및 .env 생성)</span>
+</span></span><span style="display:flex;"><span>git clone https://github.com/bytedance/deer-flow.git
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">cd</span> deer-flow
+</span></span><span style="display:flex;"><span>make setup
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># 2-A. Docker 기반 실행 (권장)</span>
+</span></span><span style="display:flex;"><span>make docker-init    <span style="color:#57606a"># 샌드박스 이미지 다운로드 (최초 1회 또는 업데이트 시)</span>
+</span></span><span style="display:flex;"><span>make docker-start   <span style="color:#57606a"># 전체 서비스 기동</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># 2-B. 로컬 개발 모드 (Node.js 22+, pnpm, uv, nginx 필요)</span>
+</span></span><span style="display:flex;"><span>make check
+</span></span><span style="display:flex;"><span>make install
+</span></span><span style="display:flex;"><span>make dev
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># 3. API 키 및 설정 진단 후 접속</span>
+</span></span><span style="display:flex;"><span>make doctor
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># 브라우저에서 http://localhost:2026 접속</span>
+</span></span></code></pre></div>
+  <blockquote>
+    <p><strong>보안 유의사항</strong>: 공식 README는 DeerFlow를 <code>localhost</code> 외부 서버에 배포하거나 외부에 노출하기 전 반드시 <strong><code>docs/guide/security.md</code> 보안 공지</strong> 를 먼저 읽을 것을 강력히 권고합니다. 샌드박스에서 셸 명령과 파일 입출력이 실행되는 구조이므로 인증과 네트워크 격리 설정이 필수입니다.</p>
+
+  </blockquote>
+
+<pre class="mermaid">flowchart TD
+    S1["git clone + make setup<br>(config.yaml · .env 구성)"] --> S2{"실행 환경 선택"}
+    S2 -->|"Docker 권장"| D1["make docker-init<br>→ make docker-start"]
+    S2 -->|"로컬 개발"| L1["make check → make install<br>→ make dev"]
+    D1 --> Doc["make doctor로 API 키 · 설정 점검"]
+    L1 --> Doc
+    Doc --> UI["http://localhost:2026 접속<br>(외부 노출 시 security.md 필수 확인)"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef decTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef procTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class S1 inTone
+    class S2 decTone
+    class D1,L1,Doc procTone
+    class UI okTone</pre><hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>8.7만 스타 MIT 슈퍼 에이전트 하네스</strong>: 바이트댄스의 DeerFlow 2.0(<code>bytedance/deer-flow</code>)은 LangGraph·LangChain 기반으로 전면 재작성된 장기 실행 에이전트 런타임입니다.</li>
+<li><strong>5대 핵심 인프라 내장</strong>: 메인-서브에이전트 병렬 오케스트레이션, 커스텀 가능한 Skills·MCP, Docker/boxd/veFaaS 독립 샌드박스, 크로스 세션 장기 메모리, 벤더 비종속 멀티모델 라우팅을 기본 제공합니다.</li>
+<li><strong>상업적 2차 개발에 유리한 구조</strong>: MIT 라이선스 덕분에 콘텐츠 스튜디오, 크로스보더 이커머스, B2B 영업, 컨설팅, 1인 개발 등 버티컬 업무에 특화된 AI 직원 시스템으로 재가공하기 좋습니다.</li>
+<li><strong>빠른 검증 경로</strong>: 공식 사이트(<code>deerflow.tech</code>)에서 로그인 없이 데모를 살펴볼 수 있으며, 로컬에서는 <code>make setup</code> → <code>make docker-init</code> → <code>make docker-start</code> → <code>make doctor</code> 후 <code>http://localhost:2026</code> 으로 바로 구동할 수 있습니다.</li>
+</ul>
+<hr>
+<h2 id="결론">결론</h2>
+<p>AI 활용의 무게중심이 이제 &ldquo;프롬프트 한 줄을 잘 쓰는 법&rdquo; 에서 &ldquo;<strong>여러 에이전트가 격리된 샌드박스와 장기 메모리를 공유하며 실제 산출물을 납품하는 조직 인프라를 구축하는 법</strong>&rdquo; 으로 빠르게 넘어가고 있습니다. DeerFlow 2.0은 그 하부 구조를 MIT 라이선스로 통째로 공개했다는 점에서 의미가 큽니다. 1인 기업이나 사내 반복 리서치·문서·코드 파이프라인을 자동화할 오픈소스 베이스를 찾고 있다면, 먼저 Docker 환경에 띄워 자신의 실제 업무 하나를 커스텀 스킬과 서브에이전트 흐름으로 옮겨 보시기 바랍니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 29일 13시 20분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-28-heretic-training-free-llm-abliteration-optuna/" rel="prev">
+        <span>Heretic 심층 분석: 재학습 없이 Optuna·ARA로 로컬 LLM의 거절·아부·슬롭을 제어하는 오픈소스</span>
+      </a>
+    </li>
+     
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-29-noct-q-uncensored-qwen-image-2-1-comfyui-guide/" rel="next">
+        <span>Noct-Q-Uncensored-Qwen-Image-2.1 기술 정리: 8~12GB VRAM에서 ComfyUI로 돌리는 INT8 실사 이미지 모델</span>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-deerflow-20이란-무엇인가-딥-리서치-도구에서-슈퍼-에이전트-하네스로">1. DeerFlow 2.0이란 무엇인가: 딥 리서치 도구에서 &lsquo;슈퍼 에이전트 하네스&rsquo;로</a>
+      <ul>
+        <li><a href="#기존-방식-단일-채팅형-ai의-순차-처리">기존 방식: 단일 채팅형 AI의 순차 처리</a></li>
+        <li><a href="#deerflow-20-방식-슈퍼-에이전트-하네스-기반-병렬-실행-및-산출물-납품">DeerFlow 2.0 방식: 슈퍼 에이전트 하네스 기반 병렬 실행 및 산출물 납품</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-deerflow를-구성하는-5가지-핵심-아키텍처">2. DeerFlow를 구성하는 5가지 핵심 아키텍처</a></li>
+    <li><a href="#3-실전-병렬-워크플로우-예시-해외-창업-조사부터-ppt-납품까지">3. 실전 병렬 워크플로우 예시: 해외 창업 조사부터 PPT 납품까지</a></li>
+    <li><a href="#4-mit-라이선스-기반-5대-산업별-2차-개발자동화-시나리오">4. MIT 라이선스 기반 5대 산업별 2차 개발·자동화 시나리오</a></li>
+    <li><a href="#5-docker-우선-빠른-시작과-코딩-에이전트-원라인-배포">5. Docker 우선 빠른 시작과 코딩 에이전트 원라인 배포</a>
+      <ul>
+        <li><a href="#1-코딩-에이전트claude-code--codex--cursor에게-배포-맡기기">1) 코딩 에이전트(Claude Code · Codex · Cursor)에게 배포 맡기기</a></li>
+        <li><a href="#2-수동-quick-start-docker-권장-vs-로컬-개발">2) 수동 Quick Start (Docker 권장 vs 로컬 개발)</a></li>
+      </ul>
+    </li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/agents/" class="badge badge-secondary">Agents</a>
+    <a href="/tags/workflow/" class="badge badge-secondary">Workflow</a>
+    <a href="/tags/docker/" class="badge badge-secondary">Docker</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>

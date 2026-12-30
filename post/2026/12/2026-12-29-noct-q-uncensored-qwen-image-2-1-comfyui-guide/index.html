@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko-KR"><head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Gyuha blog 'Noct-Q-Uncensored-Qwen-Image-2.1 기술 정리: 8~12GB VRAM에서 ComfyUI로 돌리는 INT8 실사 이미지 모델'" />
+  <title>Noct-Q-Uncensored-Qwen-Image-2.1 기술 정리: 8~12GB VRAM에서 ComfyUI로 돌리는 INT8 실사 이미지 모델  | 신규하 블로그</title>
+  <meta property="og:title" content="Noct-Q-Uncensored-Qwen-Image-2.1 기술 정리: 8~12GB VRAM에서 ComfyUI로 돌리는 INT8 실사 이미지 모델" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-29"> 
+  <meta property="og:url" content="https://gyuha.com/post/2026/12/2026-12-29-noct-q-uncensored-qwen-image-2-1-comfyui-guide/" />
+  <meta property="og:site_name" content="신규하 블로그" />
+   <meta property="og:image" content="https://gyuha.com/images/thumbnail.png">  
+  <meta property="og:tags" content="ai" />
+  
+  <meta property="og:tags" content="prompt-engineering" />
+  
+  <meta property="og:tags" content="workflow" />
+  
+
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+  
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css" /> <link rel="stylesheet" href="/vendor/magnific-popup/magnific-popup.css" /> <link rel="stylesheet" href="/vendor/wow/animate.css" /> <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="header-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="navbar navbar-expand-lg">
+          
+          <a class="navbar-brand" href='/'>
+            <img src="/img/logo-title.png" alt="Logo" />
+          </a>
+          
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href='/'>블로그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/categories'>카테고리</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href='/tags'>태그</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://go-stop.gyuha.com/">우리동네 맞고</a>
+              </li>
+            </ul>
+            
+            <div id="search-wrapper">
+              <form action='/search/' method="get">
+                <input type="search" placeholder='검색어' name="q" class="search">
+                <i class="fa fa-search search-trigger" aria-hidden="true"></i>
+              </form>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="top-area">
+  <div class="top-video top-video-small ">
+    <div id="waves" class="video"></div>
+    <div class="container">
+      <div class="title-message">
+        
+        <a href="https://gyuha.com/post/2026/12/2026-12-29-noct-q-uncensored-qwen-image-2-1-comfyui-guide/">
+          <h1>
+            Noct-Q-Uncensored-Qwen-Image-2.1 기술 정리: 8~12GB VRAM에서 ComfyUI로 돌리는 INT8 실사 이미지 모델
+          </h1>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 mt-3">
+
+<div class="post-title">
+  <a href="https://gyuha.com/post/2026/12/2026-12-29-noct-q-uncensored-qwen-image-2-1-comfyui-guide/">
+    <div class="post-meta">
+      <time></time>
+    </div>
+  </a>
+</div>
+<section class="post-content">
+  
+  <p>로컬 환경에서 최신 오픈웨이트 이미지 생성 모델을 구동할 때 가장 큰 장벽은 VRAM 용량과 복잡한 LoRA·커스텀 노드 조합입니다. X의 <code>@Linwzot</code> 이 소개한 <strong>Noct-Q-Uncensored-Qwen-Image-2.1</strong>(Noct Q)은 <code>Qwen/Qwen-Image-2.1</code> 의 트랜스포머 가중치를 수정·병합한 커뮤니티 파생 모델로, <strong>INT8(<code>convrot</code>) 양자화 기준 7.3GB</strong> 용량에 맞춰 <strong>8~12GB VRAM GPU</strong> 와 <strong>ComfyUI 0.37+ 코어 노드</strong> 만으로 실사 사진·일러스트 생성 및 이미지 편집을 수행할 수 있도록 구성되었습니다. 단, 이 모델은 <strong>성인 대상(<code>not-for-all-audiences</code>) 및 비상업적 용도 전용(Qwen Research License)</strong> 으로 배포되므로, 원문 트윗과 Hugging Face 공식 모델 카드의 기술 사양·디렉터리 구성·라이선스 조건을 객관적으로 정리합니다.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>원본 X 포스트</strong>: <a href="https://x.com/Linwzot/status/2137462305470259304">https://x.com/Linwzot/status/2137462305470259304</a> (작성자: <code>搬砖阿灿</code> <code>@Linwzot</code>, 2026-12-28 — 추출 방식: FxTwitter API)</li>
+<li><strong>Hugging Face 모델 저장소</strong>: <a href="https://huggingface.co/Noctaluna/Noct-Q-Uncensored-Qwen-Image-2.1">https://huggingface.co/Noctaluna/Noct-Q-Uncensored-Qwen-Image-2.1</a> (추출 방식: Hugging Face Model API &amp; README — 2026-12-29 기준 누적 다운로드 335,425회 / 좋아요 984개 / <code>Qwen Research License Agreement</code> 비상업적 전용 / 성인 대상 표시)</li>
+</ul>
+<hr>
+<h2 id="1-모델-개요-qwen-image-21-파생-구조와-v4-핵심-특징">1. 모델 개요: Qwen-Image-2.1 파생 구조와 V4 핵심 특징</h2>
+<p><code>Noct-Q-Uncensored-Qwen-Image-2.1</code> 은 <code>Qwen/Qwen-Image-2.1</code> 을 베이스로 트랜스포머 가중치를 수정·병합(merge)한 단일 파일 확산 모델(<code>diffusion-single-file</code>)입니다. 트윗과 공식 모델 카드가 강조하는 기술적 특징은 네 가지입니다.</p>
+<ol>
+<li><strong>별도 LoRA 없는 내장 표현력</strong>: 특정 스타일이나 무검열 실사 표현을 위해 외부 LoRA를 덧붙일 필요 없이 베이스 가중치에 직접 반영되어 있으며, <strong>트리거 워드(trigger word)</strong> 도 요구하지 않습니다.</li>
+<li><strong>8~12GB VRAM 대응 INT8 (<code>convrot</code>) 양자화</strong>: <code>NoctQ_V4_int8_convrot.safetensors</code> 파일 크기는 약 <strong>7.3GB</strong> 로, 중급 소비자용 GPU에서도 ComfyUI 0.37 이상 코어 노드만으로 구동할 수 있습니다. (더 다양한 정밀도인 <code>int4</code>, <code>fp8</code>, <code>bf16</code>, <code>fp16</code> 파일은 제작자의 Civitai 페이지에 별도 제공됩니다.)</li>
+<li><strong>V4의 지시 반영률 및 다목적 생성</strong>: 제작자 설명에 따르면 V4는 이전 버전(V3) 대비 복합 인물 장면 지시 반영률이 약 3배 향상되었으며, 주광·플래시·야간 조명 기반 실사 표현뿐 아니라 <strong>간판·라벨의 가독성 있는 텍스트 렌더링</strong>, <strong>애니메이션·페인팅 일러스트</strong>, 그리고 ComfyUI의 Qwen Image 2.1 <strong>이미지 편집 템플릿</strong> 까지 동일 파일로 지원합니다.</li>
+<li><strong>연령 제한 및 비상업적 라이선스</strong>: 원문 트윗과 모델 카드 모두 <strong>미성년자 이용 불가(<code>not-for-all-audiences</code>)</strong> 와 <strong>Qwen Research License Agreement에 따른 비상업적 용도 제한</strong> 을 명시하고 있습니다.</li>
+</ol>
+<hr>
+<h2 id="2-comfyui-필수-구성-요소-3종과-디렉터리-배치">2. ComfyUI 필수 구성 요소 3종과 디렉터리 배치</h2>
+<p>트윗에서 가장 주의해야 할 점으로 짚은 부분은 &ldquo;<strong>7.3GB 파일은 확산 모델 가중치(Diffusion Model)만 포함하고 있어 Text Encoder와 VAE를 반드시 별도로 준비해야 한다</strong>&rdquo; 는 것입니다. Hugging Face 공식 README 기준 ComfyUI에 배치해야 할 3개 핵심 파일과 경로는 다음과 같습니다.</p>
+<table>
+  <thead>
+      <tr>
+          <th>구성 요소</th>
+          <th>파일명</th>
+          <th>배치 경로 (ComfyUI 기준)</th>
+          <th>비고</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Diffusion Model (V4)</strong></td>
+          <td><code>NoctQ_V4_int8_convrot.safetensors</code> (7.3 GB)</td>
+          <td><code>models/diffusion_models/</code></td>
+          <td>8~12GB VRAM, ComfyUI 0.37+ 코어 노드 전용</td>
+      </tr>
+      <tr>
+          <td><strong>Text Encoder</strong></td>
+          <td><code>qwen3vl_8b_int8_convrot.safetensors</code></td>
+          <td><code>models/text_encoders/</code></td>
+          <td><code>Comfy-Org/Qwen-Image-2.1</code> 저장소에서 별도 다운로드</td>
+      </tr>
+      <tr>
+          <td><strong>VAE</strong></td>
+          <td><code>qwen_image_2.1_vae_bf16.safetensors</code></td>
+          <td><code>models/vae/</code></td>
+          <td><code>Comfy-Org/Qwen-Image-2.1</code> 저장소에서 별도 다운로드</td>
+      </tr>
+      <tr>
+          <td><strong>Workflow</strong></td>
+          <td><code>NoctQ_V4_workflow.json</code></td>
+          <td>ComfyUI 캔버스에 드래그 앤 드롭</td>
+          <td>권장 샘플러·스텝·네거티브 프롬프트 사전 설정 포함</td>
+      </tr>
+  </tbody>
+</table>
+<pre class="mermaid">flowchart TD
+    P["자연어 문장 프롬프트 입력"] --> TE["Text Encoder<br>qwen3vl_8b_int8_convrot.safetensors<br>(models/text_encoders/)"]
+    TE --> DM["Diffusion Model (7.3 GB)<br>NoctQ_V4_int8_convrot.safetensors<br>(models/diffusion_models/)"]
+    WF["NoctQ_V4_workflow.json<br>(25 steps · euler · simple · cfg 3)"] --> DM
+    DM --> VAE["VAE 디코더<br>qwen_image_2.1_vae_bf16.safetensors<br>(models/vae/)"]
+    VAE --> IMG["최종 이미지 출력<br>(권장 예시: 1024x1536 포트레이트)"]
+
+    classDef inTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef compTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef cfgTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef outTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class P inTone
+    class TE,DM,VAE compTone
+    class WF cfgTone
+    class IMG outTone</pre><hr>
+<h2 id="3-권장-추론-파라미터와-cfg-3-vs-cfg-1-트레이드오프">3. 권장 추론 파라미터와 CFG 3 vs CFG 1 트레이드오프</h2>
+<p>공식 모델 카드와 내장 <code>NoctQ_V4_workflow.json</code> 이 제시하는 기본 추론 설정은 다음과 같습니다.</p>
+<ul>
+<li><strong>스텝 / 샘플러 / 스케줄러</strong>: <code>25 steps</code>, <code>euler</code>, <code>simple</code></li>
+<li><strong>권장 해상도 예시</strong>: <code>1024x1536</code> (세로 포트레이트)</li>
+<li><strong>CFG 선택</strong>: 기본 권장값은 <code>cfg 3</code> 이며, 속도 우선 테스트 시 <code>cfg 1</code> 을 선택할 수 있습니다.</li>
+</ul>
+<h3 id="cfg-3-모드-품질제어-우선-기본-권장">CFG 3 모드 (품질·제어 우선, 기본 권장)</h3>
+<pre class="mermaid">flowchart TD
+    C3A["CFG = 3 + 네거티브 프롬프트 활성"] --> C3B["조건부 + 비조건부 2회 추론 패스"]
+    C3B --> C3C["원치 않는 아티팩트 억제 · 프롬프트 충실도 확보"]
+
+    classDef cfgTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef procTone fill:#e0c8ef,stroke:#936bb0,color:#333
+    classDef okTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class C3A cfgTone
+    class C3B procTone
+    class C3C okTone</pre><h3 id="cfg-1-모드-속도-우선-네거티브-프롬프트-무시">CFG 1 모드 (속도 우선, 네거티브 프롬프트 무시)</h3>
+<pre class="mermaid">flowchart TD
+    C1A["CFG = 1 설정"] --> C1B["단일 패스 추론 → 생성 속도 약 2배 향상"]
+    C1B --> C1C["네거티브 프롬프트는 무시됨<br>(빠른 구도 탐색 · 프리뷰 용도에 적합)"]
+
+    classDef cfgTone fill:#fde8c0,stroke:#c99a49,color:#333
+    classDef fastTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef warnTone fill:#ffc8c4,stroke:#c96b65,color:#333
+
+    class C1A cfgTone
+    class C1B fastTone
+    class C1C warnTone</pre><hr>
+<h2 id="4-qwen-image-21-문장형-프롬프트-작성법과-라이선스-유의사항">4. Qwen-Image-2.1 문장형 프롬프트 작성법과 라이선스 유의사항</h2>
+<h3 id="태그-나열이-아닌-사진-캡션형-자연어-문장-작성">태그 나열이 아닌 &lsquo;사진 캡션형 자연어 문장&rsquo; 작성</h3>
+<p><code>Qwen-Image-2.1</code> 은 <code>qwen3vl_8b</code> 비전-언어 텍스트 인코더를 사용하기 때문에 구세대 확산 모델처럼 쉼표로 끊긴 태그 리스트(<code>masterpiece, best quality, ...</code>)보다 <strong>완성된 사진을 묘사하는 자연어 산문(prose)</strong> 을 훨씬 정확하게 해석합니다. 공식 README가 권장하는 문장 구조는 다음 순서를 따릅니다.</p>
+<ol>
+<li><strong>샷 종류 (Shot type)</strong>: 예 — 클로즈업, 미디엄 샷, 풀바디 포트레이트</li>
+<li><strong>피사체 (Subject)</strong>: 성인 연령대 명시(예: <code>&quot;a woman in her twenties&quot;</code>)</li>
+<li><strong>행동 (Action)</strong>: 피사체가 무엇을 하고 있는지</li>
+<li><strong>장소 (Setting)</strong>: 구체적인 실내·실외 배경과 소품</li>
+<li><strong>조명과 프레이밍 (Lighting &amp; Framing)</strong>: 주광·플래시·야간 조명과 카메라 구도</li>
+</ol>
+<pre class="mermaid">flowchart TD
+    S1["1. 샷 종류<br>(포트레이트 · 와이드 샷)"] --> S2["2. 피사체 명시<br>(성인 연령대 · 외형 묘사)"]
+    S2 --> S3["3. 행동 & 장소<br>(동작 · 구체적 공간 배경)"]
+    S3 --> S4["4. 조명 & 프레이밍<br>(주광/플래시/야간 · 카메라 구도)"]
+
+    classDef stepTone fill:#c5dcef,stroke:#6b9bc3,color:#333
+    classDef outTone fill:#c0ecd3,stroke:#5ca378,color:#333
+
+    class S1,S2,S3 stepTone
+    class S4 outTone</pre><h3 id="라이선스-및-책임-있는-사용-조건">라이선스 및 책임 있는 사용 조건</h3>
+<ul>
+<li><strong>비상업적 용도 한정</strong>: 베이스 모델인 <code>Qwen/Qwen-Image-2.1</code> 의 <strong>Qwen Research License Agreement</strong> 를 승계하므로 상업적 서비스·유료 제품 제작에 사용할 수 없습니다.</li>
+<li><strong>성인 대상 및 법적·윤리적 경계</strong>: <code>not-for-all-audiences</code> 태그가 지정된 무검열 파생 모델이므로 미성년자 접근을 차단해야 하며, 실존 인물 초상권 침해나 불법적·비동의 합성물 생성에 악용되지 않도록 로컬 연구·테스트 범위 내에서 책임 있게 다뤄야 합니다.</li>
+</ul>
+<hr>
+<h2 id="핵심-요약">핵심 요약</h2>
+<ul>
+<li><strong>8~12GB VRAM 대응 7.3GB INT8 모델</strong>: <code>NoctQ_V4_int8_convrot.safetensors</code> 는 <code>Qwen/Qwen-Image-2.1</code> 기반 커뮤니티 병합 모델로, ComfyUI 0.37+ 코어 노드만으로 별도 LoRA 없이 구동됩니다.</li>
+<li><strong>3종 파일 분리 준비 필수</strong>: 7.3GB 모델 가중치(<code>models/diffusion_models/</code>) 외에 <code>qwen3vl_8b_int8_convrot.safetensors</code>(<code>models/text_encoders/</code>)와 <code>qwen_image_2.1_vae_bf16.safetensors</code>(<code>models/vae/</code>)를 함께 받아야 합니다.</li>
+<li><strong>권장 설정과 속도 옵션</strong>: 기본 <code>25 steps / euler / simple / cfg 3</code> (1024×1536)이 권장되며, <code>cfg 1</code> 은 약 2배 빠르지만 네거티브 프롬프트를 무시합니다.</li>
+<li><strong>자연어 캡션 프롬프트 &amp; 비상업 라이선스</strong>: 트리거 워드 없이 완성된 사진 캡션처럼 문장으로 작성해야 하며, <strong>Qwen Research License(비상업적 전용)</strong> 및 <strong>성인 대상(<code>not-for-all-audiences</code>)</strong> 조건을 반드시 준수해야 합니다.</li>
+</ul>
+<hr>
+<h2 id="결론">결론</h2>
+<p><code>Noct-Q-Uncensored-Qwen-Image-2.1</code> 은 최신 Qwen-Image-2.1 계열 아키텍처를 <code>int8_convrot</code> 양자화로 7.3GB까지 압축해 일반 소비자용 GPU(8~12GB VRAM)와 ComfyUI 표준 노드 환경에 안착시킨 사례입니다. 별도 LoRA 체인 없이 문장형 프롬프트와 텍스트 렌더링, 이미지 편집까지 한 번에 다룰 수 있다는 점은 로컬 이미지 생성 워크플로우 관점에서 참고할 만하며, 실제 테스트 시에는 Text Encoder·VAE 3종 구성과 비상업·연령 제한 라이선스 조건을 먼저 확인하는 것이 안전합니다.</p>
+</section>
+<time>
+  <i class="far fa-clock"></i>
+  2026년 12월 29일 13시 24분
+</time>
+ 
+<i class="far fa-folder"></i>
+<a href="https://gyuha.com//categories/ai">AI</a>
+ 
+<div class="post-comment">
+  <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gyuha-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+
+<hr class="summary-sep" />
+<div class="recommend-articles">
+  <h3>
+    추천 글
+  </h3>
+  <ul>
+    
+    <li>
+      <a href="https://gyuha.com/post/2026/12/2026-12-29-bytedance-deerflow-2-super-agent-harness/" rel="prev">
+        <span>ByteDance DeerFlow 2.0 심층 분석: GitHub 8.7만 스타를 모은 MIT 오픈소스 슈퍼 에이전트 하네스</span>
+      </a>
+    </li>
+     
+  </ul>
+</div>
+ 
+        </div>
+
+        <div id="sidebar" class="col-12 col-md-8 col-lg-4">
+          <div class="post-sidebar-area">
+<div id="post-toc" class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-list"></i>
+    목차
+  </div>
+  <div class="widget-content">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#1-모델-개요-qwen-image-21-파생-구조와-v4-핵심-특징">1. 모델 개요: Qwen-Image-2.1 파생 구조와 V4 핵심 특징</a></li>
+    <li><a href="#2-comfyui-필수-구성-요소-3종과-디렉터리-배치">2. ComfyUI 필수 구성 요소 3종과 디렉터리 배치</a></li>
+    <li><a href="#3-권장-추론-파라미터와-cfg-3-vs-cfg-1-트레이드오프">3. 권장 추론 파라미터와 CFG 3 vs CFG 1 트레이드오프</a>
+      <ul>
+        <li><a href="#cfg-3-모드-품질제어-우선-기본-권장">CFG 3 모드 (품질·제어 우선, 기본 권장)</a></li>
+        <li><a href="#cfg-1-모드-속도-우선-네거티브-프롬프트-무시">CFG 1 모드 (속도 우선, 네거티브 프롬프트 무시)</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-qwen-image-21-문장형-프롬프트-작성법과-라이선스-유의사항">4. Qwen-Image-2.1 문장형 프롬프트 작성법과 라이선스 유의사항</a>
+      <ul>
+        <li><a href="#태그-나열이-아닌-사진-캡션형-자연어-문장-작성">태그 나열이 아닌 &lsquo;사진 캡션형 자연어 문장&rsquo; 작성</a></li>
+        <li><a href="#라이선스-및-책임-있는-사용-조건">라이선스 및 책임 있는 사용 조건</a></li>
+      </ul>
+    </li>
+    <li><a href="#핵심-요약">핵심 요약</a></li>
+    <li><a href="#결론">결론</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+<div class="sidebar-widget-area">
+  <div class="title">
+    <i class="fa fa-tag"></i>
+    태그
+  </div>
+  <div class="widget-content">
+     
+    <a href="/tags/ai/" class="badge badge-secondary">Ai</a>
+    <a href="/tags/prompt-engineering/" class="badge badge-secondary">Prompt-Engineering</a>
+    <a href="/tags/workflow/" class="badge badge-secondary">Workflow</a>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer-area">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-4">
+        <div class="footer-single-widget">
+          <div class="copywrite-text mt-30">
+            <p>
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved
+            </p>
+            <p>Made by Gyuha</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/vendor/jquery-2.2.4.min.js"></script>
+<script src="/vendor/bootstrap/popper.min.js"></script>
+<script src="/vendor/bootstrap/bootstrap.min.js"></script>
+<script src="/vendor/native-console.js"></script>
+<script src="/vendor/jquery.easing.1.3.js"></script>
+<script src="/vendor/jquery.scrollUp.min.js"></script>
+
+
+<script src="/js/active.js"></script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<script>
+  $(function () {
+    if (window.VANTA && document.getElementById('waves')) window.VANTA.NET({
+      el: '#waves',
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3fa4ff
+    })
+  })
+  document.addEventListener('DOMContentLoaded', function () {
+    const toc = document.querySelector('#TableOfContents');
+    const content = document.querySelector('.post-content');
+    if (!toc || !content) {
+      return;
+    }
+    const headers = content.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+    
+    toc.querySelectorAll('a').forEach(link => {
+      link.classList.add('toc-item');
+    });
+
+    
+    headers.forEach((header, index) => {
+      if (!header.id) {
+        header.id = `section-${index}`;
+      }
+    });
+
+    
+    function highlightTocItem() {
+      const scrollPosition = window.scrollY;
+      const tocItems = toc.querySelectorAll('.toc-item');
+
+      
+      let activeIndex = -1;
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].getBoundingClientRect().top >= 0) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      
+      tocItems.forEach(item => item.classList.remove('active'));
+
+      
+      if (activeIndex !== -1) {
+        const activeHeader = headers[activeIndex];
+        const activeLink = toc.querySelector(`a[href="#${activeHeader.id}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+      } else if (scrollPosition + window.innerHeight >= document.documentElement.scrollHeight) {
+        
+        tocItems[tocItems.length - 1].classList.add('active');
+      }
+    }
+
+    window.addEventListener('scroll', highlightTocItem);
+    highlightTocItem(); 
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const codeBlocks = document.querySelectorAll('.post-content pre:not(.mermaid)');
+    
+    codeBlocks.forEach(function(block) {
+      
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-button';
+      copyButton.title = '복사';
+      copyButton.innerHTML = '<i class="far fa-copy"></i>';
+      
+      
+      copyButton.addEventListener('click', function() {
+        
+        const code = block.querySelector('code');
+        const text = code ? code.textContent : block.textContent;
+        
+        
+        navigator.clipboard.writeText(text).then(function() {
+          
+          copyButton.innerHTML = '<i class="fas fa-check"></i>';
+          copyButton.classList.add('copied');
+          
+          
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        }).catch(function(err) {
+          console.error('복사 실패:', err);
+          copyButton.innerHTML = '<i class="fas fa-times"></i>';
+          setTimeout(function() {
+            copyButton.innerHTML = '<i class="far fa-copy"></i>';
+          }, 2000);
+        });
+      });
+      
+      
+      block.appendChild(copyButton);
+    });
+  });
+</script>
+
+
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XN21838ZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-3XN21838ZJ");
+</script>
+ 
+</body>
+</html>
